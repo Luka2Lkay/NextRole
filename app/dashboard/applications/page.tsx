@@ -1,6 +1,4 @@
-
 import Link from "next/link";
-// import { applications } from "@/lib/data/applications";
 import { Plus, MapPin, CalendarDays, ArrowUpRight } from "lucide-react";
 import { getAllApplications } from "@/app/actions/applications";
 
@@ -140,9 +138,9 @@ async function ApplicationsPage() {
                                         </span>
                                     </td>
 
-                                    {/* <td className="px-5 py-4 text-stone-600">
-                                        {application.appliedAt || "Not applied"}
-                                    </td> */}
+                                    <td className="px-5 py-4 text-stone-600">
+                                        {application.appliedAt ? new Date(application.appliedAt).toLocaleDateString() : "Not applied"}
+                                    </td>
 
                                     <td className="px-5 py-4 text-right">
                                         <Link
