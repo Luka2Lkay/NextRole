@@ -1,7 +1,6 @@
-
 import Link from "next/link";
-import { applications } from "@/lib/data/applications";
 import { Plus, MapPin, CalendarDays, ArrowUpRight } from "lucide-react";
+import { getAllApplications } from "@/app/actions/applications";
 
 const statusStyles: Record<string, string> = {
     SAVED: "bg-stone-100 text-stone-700",
@@ -11,7 +10,9 @@ const statusStyles: Record<string, string> = {
     REJECTED: "bg-red-50 text-red-700",
 };
 
-function ApplicationsPage() {
+async function ApplicationsPage() {
+    const applications = await getAllApplications();
+
     return (
         <main className="min-w-0 space-y-6 p-4 sm:space-y-8 sm:p-6 lg:p-8">
 
@@ -77,7 +78,7 @@ function ApplicationsPage() {
 
                             <span className="flex items-center gap-1.5">
                                 <CalendarDays size={14} />
-                                {application.appliedAt || "Not applied"}
+                                {application.appliedAt ? new Date(application.appliedAt).toLocaleDateString() : "Not applied"}
                             </span>
                         </div>
                     </Link>
@@ -138,7 +139,7 @@ function ApplicationsPage() {
                                     </td>
 
                                     <td className="px-5 py-4 text-stone-600">
-                                        {application.appliedAt || "Not applied"}
+                                        {application.appliedAt ? new Date(application.appliedAt).toLocaleDateString() : "Not applied"}
                                     </td>
 
                                     <td className="px-5 py-4 text-right">

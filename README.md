@@ -89,6 +89,7 @@ Applications can move through different stages:
 |   └──page.tsx
 ├──components/
 |   ├──dashboard/
+|   |   ├──ConfirmationModal.tsx
 |   |   ├──DeleteApplicationButton.tsx
 |   |   ├──Footer.tsx
 |   |   ├──Navbar.tsx
