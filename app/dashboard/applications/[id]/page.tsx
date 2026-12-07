@@ -1,4 +1,3 @@
-
 import { applications } from "@/lib/data/applications";
 import {
     ArrowLeft,
