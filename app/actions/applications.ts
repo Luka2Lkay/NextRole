@@ -162,3 +162,22 @@ export async function getAllApplications() {
     throw new Error("Something went wrong while fetching applications.");
   }
 }
+
+export async function getApplicationById(applicationId: string) {
+  const id = Number(applicationId);
+
+  if (!Number.isInteger(id)) {
+    throw new Error("Invalid application ID.");
+  }
+
+  try {
+    const application = await db.orm.public.Application.where({ id }).first();
+    if (!application) {
+      throw new Error("Application not found.");
+    }
+    return application;
+  } catch (error) {
+    console.error("Failed to fetch application:", error);
+    throw new Error("Something went wrong while fetching the application.");
+  }
+}

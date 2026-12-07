@@ -1,4 +1,4 @@
-import { applications } from "@/lib/data/applications";
+import { getApplicationById } from "@/app/actions/applications";
 import {
     ArrowLeft,
     MapPin,
@@ -27,9 +27,7 @@ const statusStyles: Record<string, string> = {
 async function ApplicationPage({ params }: Props) {
     const { id } = await params;
 
-    const application = applications.find(
-        (application) => application.id === id
-    );
+    const application = await getApplicationById(id);
 
     if (!application) {
         return (
@@ -98,7 +96,7 @@ async function ApplicationPage({ params }: Props) {
                             <Pencil size={16} />
                         </Link>
                         <DeleteApplicationButton
-                            applicationId={application.id}
+                            applicationId={application.id.toString()}
                             applicationName={`${application.position} at ${application.company}`}
                         />
                         <span
@@ -163,7 +161,7 @@ async function ApplicationPage({ params }: Props) {
                                 Applied date
                             </div>
                             <p className="mt-2 font-medium text-green-950">
-                                {application.appliedAt || "Not applied"}
+                                {application.appliedAt ? application.appliedAt.toLocaleDateString() : "Not applied"}
                             </p>
                         </div>
 
