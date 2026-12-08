@@ -5,7 +5,6 @@ const footerLinks = [
     { label: "Dashboard", href: "/dashboard" },
     { label: "Applications", href: "/dashboard/applications" },
     { label: "Analytics", href: "/dashboard/analytics" },
-    { label: "Settings", href: "/dashboard/settings" },
 ]
 
 function Footer() {
