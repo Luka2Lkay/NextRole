@@ -32,6 +32,7 @@ namespace public {
 
   model Application {
     id        Int            @id @default(autoincrement())
+    userId    String
     company   String
     position  String
     location  String?

@@ -1,5 +1,6 @@
 "use server";
 
+import { auth } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
@@ -14,7 +15,14 @@ export async function createApplication(
   _prevState: ApplicationFormState,
   formData: FormData,
 ): Promise<ApplicationFormState> {
+  const { userId } = await auth();
+
+  if (!userId) {
+    throw new Error("User not authenticated.");
+  }
+
   const rawData = {
+    userId,
     company: formData.get("company"),
     position: formData.get("position"),
     location: formData.get("location") || "",
@@ -40,6 +48,7 @@ export async function createApplication(
 
   try {
     await db.orm.public.Application.create({
+      userId,
       company: data.company,
       position: data.position,
       location: data.location || null,
@@ -71,13 +80,18 @@ export async function createApplication(
 
 export async function deleteApplication(applicationId: string) {
   const id = Number(applicationId);
+  const { userId } = await auth();
+
+  if (!userId) {
+    throw new Error("User not authenticated.");
+  }
 
   if (!Number.isInteger(id)) {
     throw new Error("Invalid application ID.");
   }
 
   try {
-    await db.orm.public.Application.where({ id }).delete();
+    await db.orm.public.Application.where({ id, userId }).delete();
   } catch (error) {
     console.error("Failed to delete application:", error);
     throw new Error("Something went wrong while deleting the application.");
@@ -94,12 +108,18 @@ export async function updateApplication(
   formData: FormData,
 ): Promise<ApplicationFormState> {
   const id = Number(applicationId);
+  const { userId } = await auth();
+
+  if (!userId) {
+    throw new Error("User not authenticated.");
+  }
 
   if (!Number.isInteger(id)) {
     return { error: "Invalid application ID." };
   }
 
   const rawData = {
+    userId,
     company: formData.get("company"),
     position: formData.get("position"),
     location: formData.get("location") || "",
@@ -124,7 +144,7 @@ export async function updateApplication(
   const data = validation.data;
 
   try {
-    await db.orm.public.Application.where({ id }).update({
+    await db.orm.public.Application.where({ id, userId }).update({
       company: data.company,
       position: data.position,
       location: data.location || null,
@@ -154,8 +174,16 @@ export async function updateApplication(
 }
 
 export async function getAllApplications() {
+  const { userId } = await auth();
+
+  if (!userId) {
+    throw new Error("User not authenticated.");
+  }
+
   try {
-    const applications = await db.orm.public.Application.all();
+    const applications = await db.orm.public.Application.where({
+      userId,
+    }).all();
     return applications;
   } catch (error) {
     console.error("Failed to fetch applications:", error);
@@ -165,13 +193,21 @@ export async function getAllApplications() {
 
 export async function getApplicationById(applicationId: string) {
   const id = Number(applicationId);
+  const { userId } = await auth();
+
+  if (!userId) {
+    throw new Error("User not authenticated.");
+  }
 
   if (!Number.isInteger(id)) {
     throw new Error("Invalid application ID.");
   }
 
   try {
-    const application = await db.orm.public.Application.where({ id }).first();
+    const application = await db.orm.public.Application.where({
+      id,
+      userId,
+    }).first();
     if (!application) {
       throw new Error("Application not found.");
     }

@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'fbc68c38f13dab37901e4f06728eb204c6736f96de68c1deaeee8020bba01d71'>;
+  StorageHashBase<'bdced792fe63a98b702ce52f00b10556d3778be8b05c32b3e438f756907a53f2'>;
 export type ExecutionHash =
   ExecutionHashBase<'92d2f64f962772a68a2b76bc785d5a768b871f16dde542b3e8a29114691d61ea'>;
 export type ProfileHash =
@@ -362,6 +362,7 @@ export namespace Models {
     source: FieldOutputTypes['public']['Application']['source'];
     status: FieldOutputTypes['public']['Application']['status'];
     updatedAt: FieldOutputTypes['public']['Application']['updatedAt'];
+    userId: FieldOutputTypes['public']['Application']['userId'];
     readonly [RelationKeys]?: never;
   };
 }
@@ -488,6 +489,12 @@ type ContractBase = Omit<
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
                   readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly userId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
                   readonly many: false;
                 };
               };
@@ -618,6 +625,10 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
+              readonly userId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
             };
             readonly relations: Record<string, never>;
             readonly storage: {
@@ -637,6 +648,7 @@ type ContractBase = Omit<
                 readonly source: { readonly column: 'source' };
                 readonly status: { readonly column: 'status' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly userId: { readonly column: 'userId' };
               };
             };
           };
