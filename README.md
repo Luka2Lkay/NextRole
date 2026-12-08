@@ -76,6 +76,8 @@ Applications can move through different stages:
 |   |   ├──applications/
 |   |   |   ├──[id]/
 |   |   |   |   ├──edit/
+|   |   |   |   |   ├──EditApplicationForm.tsx
+|   |   |   |   |   ├──loading.tsx
 |   |   |   |   |   └──page.tsx
 |   |   |   |   └──page.tsx
 |   |   |   ├──new/
@@ -106,6 +108,8 @@ Applications can move through different stages:
 |   ├──data/
 |   |   ├──applications.ts
 |   |   └──features.ts
+|   ├──types/
+|   |   └──application.ts
 |   └──validations/
 |      └──application.ts
 ├──prisma/
