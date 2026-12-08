@@ -3,13 +3,15 @@
 import Link from "next/link";
 import { ArrowLeft, Save } from "lucide-react";
 import { useActionState } from "react";
-import { use } from "react";
+import { use, useEffect, useState } from "react";
 
 import {
   updateApplication,
   type ApplicationFormState,
 } from "@/app/actions/applications";
-import { applications } from "@/lib/data/applications";
+import { getApplicationById } from "@/app/actions/applications";
+
+import ApplicationSkeleton from "@/components/dashboard/ApplicationSkeleton";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -19,12 +21,34 @@ const initialState: ApplicationFormState = { error: null };
 
 export default function EditApplicationPage({ params }: Props) {
   const { id } = use(params);
-  const application = applications.find((item) => item.id === id);
+
   const updateAction = updateApplication.bind(null, id);
   const [state, formAction, isPending] = useActionState(
     updateAction,
     initialState,
   );
+  const [application, setApplication] = useState<any>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+
+    (async () => {
+      try {
+        const application = await getApplicationById(id);
+        setApplication(application);
+      } catch (error) {
+        console.error("Failed to fetch application:", error);
+      } finally {
+        setIsLoading(false);
+      }
+
+    })();
+
+  }, [id]);
+
+  if (isLoading) {
+    return <ApplicationSkeleton />;
+  }
 
   if (!application) {
     return (
@@ -69,10 +93,10 @@ export default function EditApplicationPage({ params }: Props) {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <Field label="Company" name="company" defaultValue={application.company} required />
             <Field label="Position" name="position" defaultValue={application.position} required />
-            <Field label="Location" name="location" defaultValue={application.location} />
-            <Field label="Salary" name="salary" defaultValue={application.salary} />
-            <Field label="Job URL" name="jobUrl" defaultValue={application.jobUrl} type="url" />
-            <Field label="Date Applied" name="appliedAt" defaultValue={application.appliedAt} type="date" />
+            <Field label="Location" name="location" defaultValue={application.location || ""} />
+            <Field label="Salary" name="salary" defaultValue={application.salary || ""} />
+            <Field label="Job URL" name="jobUrl" defaultValue={application.jobUrl || ""} type="url" />
+            <Field label="Date Applied" name="appliedAt" defaultValue={application.appliedAt?.toDateString() || ""} />
 
             <div>
               <label htmlFor="employmentType" className="mb-2 block text-sm font-medium text-green-950">Employment Type</label>
@@ -113,7 +137,7 @@ export default function EditApplicationPage({ params }: Props) {
 
             <div className="sm:col-span-2">
               <label htmlFor="notes" className="mb-2 block text-sm font-medium text-green-950">Notes</label>
-              <textarea id="notes" name="notes" rows={5} defaultValue={application.notes} className="w-full resize-y rounded-lg border border-stone-300 px-4 py-3 text-sm" />
+              <textarea id="notes" name="notes" rows={5} defaultValue={application.notes || ""} className="w-full resize-y rounded-lg border border-stone-300 px-4 py-3 text-sm" />
             </div>
           </div>
 
