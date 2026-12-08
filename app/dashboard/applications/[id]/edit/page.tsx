@@ -2,14 +2,13 @@
 
 import Link from "next/link";
 import { ArrowLeft, Save } from "lucide-react";
-import { useActionState } from "react";
-import { use, useEffect, useState } from "react";
+import { use, useEffect, useState, useActionState } from "react";
 
 import {
   updateApplication,
+  getApplicationById,
   type ApplicationFormState,
 } from "@/app/actions/applications";
-import { getApplicationById } from "@/app/actions/applications";
 
 import ApplicationSkeleton from "@/components/dashboard/ApplicationSkeleton";
 
@@ -96,11 +95,11 @@ export default function EditApplicationPage({ params }: Props) {
             <Field label="Location" name="location" defaultValue={application.location || ""} />
             <Field label="Salary" name="salary" defaultValue={application.salary || ""} />
             <Field label="Job URL" name="jobUrl" defaultValue={application.jobUrl || ""} type="url" />
-            <Field label="Date Applied" name="appliedAt" defaultValue={application.appliedAt?.toDateString() || ""} />
+            <Field label="Date Applied" name="appliedAt" defaultValue={formatDateForInput(application.appliedAt)} type="date" />
 
             <div>
               <label htmlFor="employmentType" className="mb-2 block text-sm font-medium text-green-950">Employment Type</label>
-              <select id="employmentType" name="employmentType" defaultValue="FULL_TIME" className="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm">
+              <select id="employmentType" name="employmentType" defaultValue={application.employmentType} className="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm">
                 <option value="FULL_TIME">Full-time</option>
                 <option value="PART_TIME">Part-time</option>
                 <option value="CONTRACT">Contract</option>
@@ -124,7 +123,7 @@ export default function EditApplicationPage({ params }: Props) {
 
             <div className="sm:col-span-2">
               <label htmlFor="source" className="mb-2 block text-sm font-medium text-green-950">Application Source</label>
-              <select id="source" name="source" defaultValue="OTHER" className="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm">
+              <select id="source" name="source" defaultValue={application.source} className="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm">
                 <option value="OTHER">Other</option>
                 <option value="LINKEDIN">LinkedIn</option>
                 <option value="INDEED">Indeed</option>
@@ -184,4 +183,14 @@ function Field({
       />
     </div>
   );
+}
+
+function formatDateForInput(date: Date | string | null | undefined) {
+  if (!date) return "";
+
+  const parsedDate = new Date(date);
+
+  if (Number.isNaN(parsedDate.getTime())) return "";
+
+  return parsedDate.toISOString().split("T")[0];
 }
