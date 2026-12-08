@@ -1,0 +1,35 @@
+export type EmploymentType =
+  | "FULL_TIME"
+  | "PART_TIME"
+  | "CONTRACT"
+  | "INTERNSHIP"
+  | "TEMPORARY"
+  | "FREELANCE";
+
+export type ApplicationStatus =
+  "SAVED" | "APPLIED" | "INTERVIEW" | "OFFER" | "REJECTED" | "WITHDRAWN";
+
+export type ApplicationSource =
+  | "OTHER"
+  | "LINKEDIN"
+  | "INDEED"
+  | "COMPANY_WEBSITE"
+  | "REFERRAL"
+  | "CAREERS24"
+  | "PNET";
+
+export type Application = {
+  id: number;
+  company: string;
+  position: string;
+  location: string | null;
+  employmentType: EmploymentType;
+  salary: string | null;
+  jobUrl: string | null;
+  status: ApplicationStatus;
+  appliedAt: Date | null;
+  source: ApplicationSource;
+  notes: string | null;
+  createdAt: Date;
+  updatedAt: Date;
+};

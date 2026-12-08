@@ -39,7 +39,7 @@ export const applicationSchema = z.object({
     "REJECTED",
     "WITHDRAWN",
   ]),
-  appliedAt: dateSchema,
+  appliedAt: dateSchema || z.string().optional(),
   source: z.enum([
     "LINKEDIN",
     "INDEED",
