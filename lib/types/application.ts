@@ -19,6 +19,7 @@ export type ApplicationSource =
   | "PNET";
 
 export type Application = {
+  userId: string;
   id: number;
   company: string;
   position: string;

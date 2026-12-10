@@ -1,8 +1,4 @@
-import {
-  ClipboardList,
-  ChartNoAxesCombined,
-  Target,
-} from "lucide-react";
+import { ClipboardList, ChartNoAxesCombined, Target } from "lucide-react";
 
 export const features = [
   {

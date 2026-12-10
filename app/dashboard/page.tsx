@@ -1,10 +1,10 @@
-
 import StatsCard from "@/components/dashboard/StatsCard";
 import StatusChart from "@/components/dashboard/StatusChart";
 import RecentApplications from "@/components/dashboard/RecentApplications";
-import { applications } from "@/lib/data/applications";
+import { getAllApplications } from "@/app/actions/applications";
 
-function DashboardPage() {
+async function DashboardPage() {
+    const applications = await getAllApplications();
     const total = applications.length;
 
     const applied = applications.filter(
@@ -42,6 +42,7 @@ function DashboardPage() {
             </section>
 
             <section className="grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2">
+
                 <div className="min-w-0">
                     <StatusChart applications={applications} />
                 </div>

@@ -1,6 +1,6 @@
 
 import Link from "next/link"
-import { Application } from "@/lib/data/applications"
+import { Application } from "@/lib/types/application"
 
 interface Props {
     applications: Application[]
@@ -11,7 +11,7 @@ function RecentApplications({ applications }: Props) {
 
     return (
         <div className="rounded-xl border border-green-900/10 bg-white shadow-sm">
-            {/* Header */}
+
             <div className="flex items-center justify-between border-b border-green-900/10 p-5">
                 <div>
                     <h2 className="text-lg font-semibold text-green-950">
@@ -30,7 +30,6 @@ function RecentApplications({ applications }: Props) {
                 </Link>
             </div>
 
-            {/* Applications */}
             <div className="divide-y divide-stone-100">
                 {recentApplications.map((recentApplication) => (
                     <Link
@@ -38,14 +37,13 @@ function RecentApplications({ applications }: Props) {
                         href={`/dashboard/applications/${recentApplication.id}`}
                         className="flex items-center justify-between gap-3 p-5 transition-colors hover:bg-stone-50"
                     >
-                        {/* Company initial */}
+
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-green-100 font-bold text-green-800">
                             <span>
                                 {recentApplication.company.charAt(0)}
                             </span>
                         </div>
 
-                        {/* Company and position */}
                         <div className="min-w-0 flex-1">
                             <p className="truncate text-sm font-semibold text-green-950">
                                 {recentApplication.company}
@@ -55,17 +53,16 @@ function RecentApplications({ applications }: Props) {
                             </p>
                         </div>
 
-                        {/* Application status */}
                         <span
                             className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${recentApplication.status === "APPLIED"
-                                    ? "bg-blue-50 text-blue-700"
-                                    : recentApplication.status === "INTERVIEW"
-                                        ? "bg-amber-50 text-amber-700"
-                                        : recentApplication.status === "OFFER"
-                                            ? "bg-green-100 text-green-800"
-                                            : recentApplication.status === "SAVED"
-                                                ? "bg-stone-100 text-stone-600"
-                                                : "bg-red-50 text-red-600"
+                                ? "bg-blue-50 text-blue-700"
+                                : recentApplication.status === "INTERVIEW"
+                                    ? "bg-amber-50 text-amber-700"
+                                    : recentApplication.status === "OFFER"
+                                        ? "bg-green-100 text-green-800"
+                                        : recentApplication.status === "SAVED"
+                                            ? "bg-stone-100 text-stone-600"
+                                            : "bg-red-50 text-red-600"
                                 }`}
                         >
                             {recentApplication.status}
@@ -74,7 +71,6 @@ function RecentApplications({ applications }: Props) {
                 ))}
             </div>
 
-            {/* Empty state */}
             {recentApplications.length === 0 && (
                 <div className="p-8 text-center">
                     <p className="text-sm font-medium text-green-950">
