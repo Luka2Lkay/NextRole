@@ -107,8 +107,8 @@ Applications can move through different stages:
 |      ├──Hero.tsx
 |      └──Navbar.tsx
 ├──lib/
-|   ├──data/
-|   |   └──features.ts
+|   ├──analytics/
+|   |   └──applications.ts
 |   ├──types/
 |   |   └──application.ts
 |   └──validations/
