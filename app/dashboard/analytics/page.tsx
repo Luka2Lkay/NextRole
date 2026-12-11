@@ -1,4 +1,7 @@
+import ApplicationsOverTimeChart from "@/components/analytics/ApplicationsOverTime";
+
 import { getAllApplications } from "@/app/actions/applications";
+import { getMonthlyApplications } from "@/lib/analytics/applications";
 
 import {
     Bookmark,
@@ -45,6 +48,9 @@ const statusConfig = {
 
 async function AnalyticsPage() {
     const applications = await getAllApplications();
+    const monthlyApplications = await getMonthlyApplications();
+
+
     const totalApplications = applications.length;
 
     const statusStats = Object.entries(statusConfig).map(([status, config]) => {
@@ -83,8 +89,10 @@ async function AnalyticsPage() {
                 </p>
             </div>
 
-            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                <div className="min-w-0 rounded-xl border border-green-900/10 bg-white p-4 shadow-sm sm:p-5">
+            <section className="space-y-4">
+
+                <ApplicationsOverTimeChart data={monthlyApplications} />
+                {/* <div className="min-w-0 rounded-xl border border-green-900/10 bg-white p-4 shadow-sm sm:p-5">
                     <div className="flex items-center justify-between">
                         <p className="text-sm font-medium text-stone-600">
                             Total Applications
@@ -127,7 +135,7 @@ async function AnalyticsPage() {
                     <p className="mt-1 text-xs text-stone-500">
                         Offers relative to all tracked applications
                     </p>
-                </div>
+                </div> */}
             </section>
 
             <section className="space-y-4">
