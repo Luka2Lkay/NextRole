@@ -106,7 +106,6 @@ Applications can move through different stages:
 |      └──Navbar.tsx
 ├──lib/
 |   ├──data/
-|   |   ├──applications.ts
 |   |   └──features.ts
 |   ├──types/
 |   |   └──application.ts
