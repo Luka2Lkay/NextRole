@@ -90,6 +90,8 @@ Applications can move through different stages:
 |   ├──layout.tsx
 |   └──page.tsx
 ├──components/
+|   ├──analytics/
+|   |   └──ApplicationsOverTime.tsx
 |   ├──dashboard/
 |   |   ├──ApplicationSkeleton.tsx
 |   |   ├──ConfirmationModal.tsx
