@@ -71,8 +71,7 @@ function Navbar() {
               </a>
             ))}
           </div>
-
-          {/* Desktop authentication */}
+          
           <div className="hidden items-center gap-3 md:flex">
             <Link
               href="/sign-in"

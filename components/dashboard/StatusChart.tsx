@@ -1,5 +1,5 @@
-
-import { Application, ApplicationStatus } from "@/lib/data/applications"
+import { ApplicationStatus } from "@/lib/types/application"
+import { Application } from "@/lib/types/application"
 
 interface Props {
     applications: Application[]
@@ -11,6 +11,7 @@ const statuses: ApplicationStatus[] = [
     "INTERVIEW",
     "OFFER",
     "REJECTED",
+    "WITHDRAWN"
 ]
 
 const statusStyles: Record<ApplicationStatus, string> = {
@@ -19,6 +20,7 @@ const statusStyles: Record<ApplicationStatus, string> = {
     INTERVIEW: "bg-amber-500",
     OFFER: "bg-lime-500",
     REJECTED: "bg-red-400",
+    WITHDRAWN: "bg-yellow-400",
 }
 
 function StatusChart({ applications }: Props) {

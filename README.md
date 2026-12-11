@@ -90,6 +90,9 @@ Applications can move through different stages:
 |   ├──layout.tsx
 |   └──page.tsx
 ├──components/
+|   ├──analytics/
+|   |   ├──ApplicationsOverTime.tsx
+|   |   └──ApplicationStatusChart.tsx
 |   ├──dashboard/
 |   |   ├──ApplicationSkeleton.tsx
 |   |   ├──ConfirmationModal.tsx
@@ -105,9 +108,8 @@ Applications can move through different stages:
 |      ├──Hero.tsx
 |      └──Navbar.tsx
 ├──lib/
-|   ├──data/
-|   |   ├──applications.ts
-|   |   └──features.ts
+|   ├──analytics/
+|   |   └──applications.ts
 |   ├──types/
 |   |   └──application.ts
 |   └──validations/
