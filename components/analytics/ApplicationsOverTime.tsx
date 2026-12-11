@@ -17,7 +17,7 @@ function ApplicationsOverTime({ data }: Props) {
         <h2 className="text-lg font-semibold text-green-950">
           Applications Over Time
         </h2>
-        <p className="text-sm text-gray-500">Track how many applications you've submitted each month.</p>
+        <p className="text-sm text-stone-600">Track how many applications you've submitted each month.</p>
       </div>
 
       <div className="h-[300px] w-full">

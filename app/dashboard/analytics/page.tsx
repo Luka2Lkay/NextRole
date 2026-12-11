@@ -1,7 +1,8 @@
 import ApplicationsOverTimeChart from "@/components/analytics/ApplicationsOverTime";
+import ApplicationStatusChart from "@/components/analytics/ApplicationStatusChart";
 
 import { getAllApplications } from "@/app/actions/applications";
-import { getMonthlyApplications } from "@/lib/analytics/applications";
+import { getMonthlyApplications, getStatusApplications } from "@/lib/analytics/applications";
 
 import {
     Bookmark,
@@ -9,8 +10,6 @@ import {
     CalendarCheck,
     Trophy,
     XCircle,
-    BriefcaseBusiness,
-    TrendingUp,
 } from "lucide-react";
 
 const statusConfig = {
@@ -49,7 +48,7 @@ const statusConfig = {
 async function AnalyticsPage() {
     const applications = await getAllApplications();
     const monthlyApplications = await getMonthlyApplications();
-
+    const statusApplications = await getStatusApplications();
 
     const totalApplications = applications.length;
 
@@ -90,8 +89,11 @@ async function AnalyticsPage() {
             </div>
 
             <section className="space-y-4">
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                    <ApplicationsOverTimeChart data={monthlyApplications} />
+                    <ApplicationStatusChart data={statusApplications} />
+                </div>
 
-                <ApplicationsOverTimeChart data={monthlyApplications} />
                 {/* <div className="min-w-0 rounded-xl border border-green-900/10 bg-white p-4 shadow-sm sm:p-5">
                     <div className="flex items-center justify-between">
                         <p className="text-sm font-medium text-stone-600">

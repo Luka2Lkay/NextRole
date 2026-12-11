@@ -27,3 +27,23 @@ export async function getMonthlyApplications() {
     };
   });
 }
+
+export async function getStatusApplications() {
+  const applications = await getAllApplications();
+
+  const statusCounts = applications.reduce(
+    (acc, application) => {
+      const status = application.status;
+      if (status) {
+        acc[status] = (acc[status] || 0) + 1;
+      }
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
+
+  return Object.entries(statusCounts).map(([status, count]) => ({
+    status,
+    applications: count,
+  }));
+}
