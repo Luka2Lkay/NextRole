@@ -1,5 +1,5 @@
+import { getAllApplications } from "@/app/actions/applications";
 
-import { applications } from "@/lib/data/applications";
 import {
     Bookmark,
     Send,
@@ -36,9 +36,15 @@ const statusConfig = {
         icon: XCircle,
         color: "bg-red-100 text-red-700",
     },
+    WITHDRAWN: {
+        label: "Withdrawn",
+        icon: XCircle,
+        color: "bg-ye-100 text-yellow-700",
+    }
 } as const;
 
-function AnalyticsPage() {
+async function AnalyticsPage() {
+    const applications = await getAllApplications();
     const totalApplications = applications.length;
 
     const statusStats = Object.entries(statusConfig).map(([status, config]) => {

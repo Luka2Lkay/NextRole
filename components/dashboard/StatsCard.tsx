@@ -13,7 +13,7 @@ interface Props {
     offers: number;
 }
 
-function StatsCard({ total, applied, interviews, offers }: Props) {
+function StatsCard({ total, applied, interviews, offers}: Props) {
     const stats = [
         {
             label: "Total Applications",
