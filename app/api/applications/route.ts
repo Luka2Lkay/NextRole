@@ -3,7 +3,7 @@
 
 // export const runtime = "nodejs";
 
-export async function POST(request: Request) {
+export async function POST() {
   // try {
   // } catch (error) {
   //   console.error("Error occurred while saving the application:", error);

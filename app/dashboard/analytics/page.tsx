@@ -64,17 +64,17 @@ async function AnalyticsPage() {
         };
     });
 
-    const offers = applications.filter(
-        (application) => application.status === "OFFER"
-    ).length;
+    // const offers = applications.filter(
+    //     (application) => application.status === "OFFER"
+    // ).length;
 
-    const interviews = applications.filter(
-        (application) => application.status === "INTERVIEW"
-    ).length;
+    // const interviews = applications.filter(
+    //     (application) => application.status === "INTERVIEW"
+    // ).length;
 
-    const offerRate = totalApplications
-        ? Math.round((offers / totalApplications) * 100)
-        : 0;
+    // const offerRate = totalApplications
+    //     ? Math.round((offers / totalApplications) * 100)
+    //     : 0;
 
     return (
         <main className="min-w-0 space-y-6 bg-stone-100 p-4 sm:space-y-8 sm:p-6 lg:p-8">
