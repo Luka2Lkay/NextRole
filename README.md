@@ -91,7 +91,8 @@ Applications can move through different stages:
 |   └──page.tsx
 ├──components/
 |   ├──analytics/
-|   |   └──ApplicationsOverTime.tsx
+|   |   ├──ApplicationsOverTime.tsx
+|   |   └──ApplicationStatusChart.tsx
 |   ├──dashboard/
 |   |   ├──ApplicationSkeleton.tsx
 |   |   ├──ConfirmationModal.tsx
