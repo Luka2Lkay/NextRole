@@ -18,7 +18,9 @@ export async function createApplication(
   const { userId } = await auth();
 
   if (!userId) {
-    throw new Error("User not authenticated.");
+    redirect(
+      `/sign-in?redirect_url=${encodeURIComponent("/dashboard/applications/new")}`,
+    );
   }
 
   const rawData = {
@@ -83,7 +85,10 @@ export async function deleteApplication(applicationId: string) {
   const { userId } = await auth();
 
   if (!userId) {
-    throw new Error("User not authenticated.");
+    const redirectUrl = `/sign-in?redirect_url=${encodeURIComponent(
+      `/dashboard/applications/${applicationId}/delete`,
+    )}`;
+    redirect(redirectUrl);
   }
 
   if (!Number.isInteger(id)) {
@@ -111,7 +116,8 @@ export async function updateApplication(
   const { userId } = await auth();
 
   if (!userId) {
-    throw new Error("User not authenticated.");
+    const redirectUrl = `/dashboard/applications/${applicationId}/edit`;
+    redirect(`/sign-in?redirect_url=${encodeURIComponent(redirectUrl)}`);
   }
 
   if (!Number.isInteger(id)) {
@@ -177,7 +183,8 @@ export async function getAllApplications() {
   const { userId } = await auth();
 
   if (!userId) {
-    throw new Error("User not authenticated.");
+    const redirectUrl = `/sign-in?redirect_url=${encodeURIComponent("/dashboard/applications")}`;
+    redirect(redirectUrl);
   }
 
   try {
@@ -196,7 +203,8 @@ export async function getApplicationById(applicationId: string) {
   const { userId } = await auth();
 
   if (!userId) {
-    throw new Error("User not authenticated.");
+    const redirectUrl = `/sign-in?redirect_url=${encodeURIComponent(`/dashboard/applications/${applicationId}`)}`;
+    redirect(redirectUrl);
   }
 
   if (!Number.isInteger(id)) {

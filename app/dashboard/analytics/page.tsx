@@ -1,5 +1,6 @@
 import ApplicationsOverTimeChart from "@/components/analytics/ApplicationsOverTime";
 import ApplicationStatusChart from "@/components/analytics/ApplicationStatusChart";
+import ApplicationOutcomesChart from "@/components/analytics/ApplicationOutcomesChart";
 
 import { getMonthlyApplications, getStatusApplications } from "@/lib/analytics/applications";
 
@@ -23,6 +24,7 @@ async function AnalyticsPage() {
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
                     <ApplicationsOverTimeChart data={monthlyApplications} />
                     <ApplicationStatusChart data={statusApplications} />
+                    <ApplicationOutcomesChart data={statusApplications} />
                 </div>
             </section>
         </main>
