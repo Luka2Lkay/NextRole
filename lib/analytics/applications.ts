@@ -47,3 +47,50 @@ export async function getStatusApplications() {
     applications: count,
   }));
 }
+
+export async function getTotalApplications() {
+  const applications = await getAllApplications();
+  return applications.length;
+}
+
+export async function getInterviewRate() {
+  const applications = await getAllApplications();
+  const interviewedApplications = applications.filter(
+    (app) => app.status === "INTERVIEW",
+  );
+
+  const rawPercentage =
+    (interviewedApplications.length / applications.length) * 100;
+
+  return applications.length > 0
+    ? Math.round((rawPercentage + Number.EPSILON) * 100) / 100
+    : 0;
+}
+
+export async function getOfferRate() {
+  const applications = await getAllApplications();
+  const offeredApplications = applications.filter(
+    (app) => app.status === "OFFER",
+  );
+
+  const rawPercentage =
+    (offeredApplications.length / applications.length) * 100;
+
+  return applications.length > 0
+    ? Math.round((rawPercentage + Number.EPSILON) * 100) / 100
+    : 0;
+}
+
+export async function getRejectionRate() {
+  const applications = await getAllApplications();
+  const rejectedApplications = applications.filter(
+    (app) => app.status === "REJECTED",
+  );
+
+  const rawPercentage =
+    (rejectedApplications.length / applications.length) * 100;
+
+  return applications.length > 0
+    ? Math.round((rawPercentage + Number.EPSILON) * 100) / 100
+    : 0;
+}

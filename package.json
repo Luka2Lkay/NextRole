@@ -44,8 +44,6 @@
     "workerd@1.20261002.1": true
   },
   "overrides": {
-    "@mapbox/node-pre-gyp": {
-      "tar": "8.0.2"
-    }
+    "tar": "^8.1.8"
   }
 }
