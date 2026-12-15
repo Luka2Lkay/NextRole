@@ -1,6 +1,7 @@
 "use client";
 
 import { Pie, PieChart, ResponsiveContainer, Tooltip, Legend } from "recharts";
+import { CSSProperties } from 'react';
 
 interface Props {
     data: {
@@ -27,6 +28,12 @@ const STATUS_LABELS: Record<string, string> = {
     WITHDRAWN: "Withdrawn",
 };
 
+const customContentStyles: CSSProperties = {
+    borderRadius: "8px",
+    border: "1px solid #e5e7eb",
+    fontSize: "13px",
+};
+
 function ApplicationStatusChart({ data }: Props) {
     const chartData = data.map((item) => ({
         ...item,
@@ -46,6 +53,9 @@ function ApplicationStatusChart({ data }: Props) {
             </div>
         )
     }
+
+
+
     return (
         <div className="rounded-xl border border-gray-200 bg-white p-5">
             <div className="mb-4">
@@ -70,13 +80,13 @@ function ApplicationStatusChart({ data }: Props) {
                             paddingAngle={3}
                             stroke="none"
                         />
+
                         <Tooltip
-                            formatter={(value) => [value, "Applications"]}
-                            contentStyle={{
-                                borderRadius: "8px",
-                                border: "1px solid #e5e7eb",
-                                fontSize: "13px",
-                            }}
+                            active
+                            defaultIndex={3}
+                            labelFormatter={label => `Label: ${label}`}
+                            contentStyle={customContentStyles}
+
                         />
                         <Legend
                             position="bottom"

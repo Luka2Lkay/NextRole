@@ -31,7 +31,9 @@ function ApplicationOutcomesChart({ data }: Props) {
                             borderRadius: "8px",
                             border: "1px solid #e5e7eb",
                             fontSize: "13px",
-                        }} itemStyle={{ color: '#111827' }} formatter={(value) => [value, "Applications"]} />
+                        }}
+                            itemStyle={{ color: '#111827' }} formatter={(value) => [value, "Applications"]}
+                        />
                         <Bar dataKey="applications" fill="#173d32" barSize={30} maxBarSize={55} radius={[6, 6, 0, 0]} />
                     </BarChart>
                 </ResponsiveContainer>
