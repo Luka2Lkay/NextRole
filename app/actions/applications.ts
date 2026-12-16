@@ -7,7 +7,7 @@ import { or } from "@prisma/orm-postgres/orm-client";
 
 import { db } from "@/prisma/db";
 import { applicationSchema } from "@/lib/validations/application";
-import { type ApplicationFilters } from "@/lib/types/application";
+import { type ApplicationFiltersType } from "@/lib/types/application";
 
 export type ApplicationFormState = {
   error: string | null;
@@ -182,7 +182,7 @@ export async function updateApplication(
   redirect(`/dashboard/applications/${applicationId}`);
 }
 
-export async function getAllApplications(filters: ApplicationFilters = {}) {
+export async function getAllApplications(filters: ApplicationFiltersType = {}) {
   const { userId } = await auth();
 
   if (!userId) {

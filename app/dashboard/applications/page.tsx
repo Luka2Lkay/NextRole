@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { Plus, MapPin, CalendarDays, ArrowUpRight } from "lucide-react";
 import { getAllApplications } from "@/app/actions/applications";
-import { type ApplicationFilters } from "@/lib/types/application";
+import type { ApplicationFiltersType } from "@/lib/types/application";
+import ApplicationFilters from "@/components/applications/ApplicationFilters";
 
 interface Props {
     searchParams: Promise<{
@@ -23,11 +24,11 @@ const statusStyles: Record<string, string> = {
 async function ApplicationsPage({ searchParams }: Props) {
     const params = await searchParams
 
-    const filters: ApplicationFilters = {
+    const filters: ApplicationFiltersType = {
         search: params.search,
-        status: params.status as ApplicationFilters["status"],
-        sortBy: params.sortBy as ApplicationFilters["sortBy"],
-        sortOrder: params.sortOrder as ApplicationFilters["sortOrder"]
+        status: params.status as ApplicationFiltersType["status"],
+        sortBy: params.sortBy as ApplicationFiltersType["sortBy"],
+        sortOrder: params.sortOrder as ApplicationFiltersType["sortOrder"]
     }
 
     const applications = await getAllApplications(filters);
@@ -53,6 +54,8 @@ async function ApplicationsPage({ searchParams }: Props) {
                     Add Application
                 </Link>
             </div>
+
+            <ApplicationFilters />
 
             <div>
                 <p className="text-sm text-stone-600">

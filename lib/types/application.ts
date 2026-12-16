@@ -38,7 +38,7 @@ export type Application = {
   updatedAt: Date;
 };
 
-export type ApplicationFilters = {
+export type ApplicationFiltersType = {
   search?: string;
   status?: ApplicationStatus;
   sortBy?: SortType;
