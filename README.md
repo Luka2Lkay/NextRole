@@ -58,6 +58,42 @@ Keep your job opportunities organized throughout the application process.
 
 - Track application closing dates.
 
+### Search, Filtering and Sorting
+
+Find specific opportunities without scrolling through your entire application history.
+
+- Search applications by company or position.
+
+- Filter applications by status.
+
+- Filter by employment type.
+
+- Filter by application source.
+
+- Filter by application date and closing date.
+
+- Sort applications by company, application date, and closing date.
+
+- Clear filters to restore the full application list.
+
+- Preserve search and filter selections through URL parameters.
+
+### Pagination
+
+Navigate application records efficiently as your job search grows.
+
+- Server-side pagination.
+
+- Configurable page sizes.
+
+- Previous and next page navigation.
+
+- Current page and total page indicators.
+
+- Total application count.
+
+- Pagination that works together with search, filtering, and sorting.
+
 ### Application Status
 
 Applications can move through different stages:
@@ -149,9 +185,9 @@ The application separates its main responsibilities into:
 │   └──dashboard/
 │       ├──analytics/
 │       └──applications/
-│           ├──new/
-│           └──[id]/
-│               └──edit/
+│           ├──[id]/
+│           │   └──edit/
+│           └──new/
 ├──components/
 │   ├──analytics/
 │   ├──dashboard/
@@ -168,26 +204,138 @@ The application separates its main responsibilities into:
 
 ### Getting Started
 
-Clone the repository and install the dependencies:
+Follow these instructions to run NextRole locally.
+
+#### Prerequisites
+
+Make sure you have the following installed or configured:
+
+- Node.js
+
+- npm
+
+- A Neon PostgreSQL database
+
+- A Clerk application
+
+#### 1. Clone the repository
 
 ```
-git clone git@github.com:Luka2Lkay/NextRole.git
+git clone https://github.com/Luka2Lkay/NextRole.git
 
 cd NextRole
-
-npm install
 ```
 
-Start the development server:
+#### 2. Install dependencies
+
+`npm install`
+
+#### 3. Configure environment variables
+
+Create a _**.env**_ file in the project root.
+
+Add the required environment variables:
 
 ```
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=""
+CLERK_SECRET_KEY=""
+
+NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in
+NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up
+
+NEXT_PUBLIC_CLERK_SIGN_IN_FORCE_REDIRECT_URL=/dashboard
+NEXT_PUBLIC_CLERK_SIGN_UP_FORCE_REDIRECT_URL=/dashboard
+```
+
+Replace the empty values with your own credentials.
+
+**Important:** Never commit your .env file or expose your database credentials and secret keys.
+
+#### 4. Start the development server
+
 npm run dev
-```
 
-Open:
+Open http://localhost:3000 in your browser.
 
-**_http://localhost:3000_**
+### Roadmap
+
+NextRole is being developed incrementally, with a focus on building a reliable job search management experience.
+
+#### Version 1 — Foundation
+
+- [x] Initial dashboard interface
+
+- [x] Application tracking foundation
+
+- [x] Application status management
+
+- [x] Responsive application layout
+
+#### Version 2 — Application Management and Insights
+
+- [x] Application creation
+
+- [x] Application details
+
+- [x] Application editing
+
+- [x] Application deletion
+
+- [x] Dashboard statistics
+
+- [x] Analytics dashboard
+
+- [x] Authentication integration
+
+- [x] Verify complete persistent database workflows
+
+- [] Application search
+
+- [] Application filtering
+
+- [] Application sorting
+
+- [] Server-side pagination
+
+- [] Complete application deadline tracking
+
+- [] Implement pagination
+
+#### Future Versions
+
+- [] Chrome extension for saving job listings
+
+- [] Automatic job listing information extraction
+
+- [] Application deadline reminders
+
+- [] Email notifications
+
+- [] Advanced analytics
+
+- [] Application data export
+
+- [] Job search productivity insights
+
+### Contributing
+
+Contributions, suggestions, and feedback are welcome.
+
+If you would like to contribute:
+
+1. Fork the repository.
+
+2. Create a feature branch.
+
+3. Make your changes.
+
+4. Run the available quality checks.
+
+5. Submit a pull request.
+
+For bugs or feature suggestions, open an issue in the GitHub repository.
 
 ## License
 
-This is currently a personal development project.
+This project is currently a personal development project.
+
