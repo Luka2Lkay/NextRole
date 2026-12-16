@@ -1,47 +1,107 @@
 # NextRole
 
-A web application for managing and tracking job applications in one place.
+Take control of your job search.
 
-**NextRole** is designed to help job seekers organize their job search, keep track of application progress, manage important job information, and get a clear overview of their applications.
+NextRole is a job application tracking platform designed to help job seekers organize opportunities, manage application progress, monitor important deadlines, and understand their job search through analytics.
 
-The project is being developed incrementally, starting with a simple dashboard and application tracking system before introducing a database, authentication, analytics, and browser extension functionality.
+Finding a job can quickly become overwhelming. Between different job boards, application forms, interview stages, and follow-ups, keeping everything organized is a challenge.
+
+NextRole brings your job search into one place, giving you a clearer picture of where you've applied, what needs attention, and how your search is progressing.
 
 ![CI](https://github.com/Luka2Lkay/NextRole/actions/workflows/ci.yml/badge.svg)
 
 ## Project Status
 
-**Version 1 — In Development**
+**Version 0.2.0 — Version 2**
 
-The current version focuses on building the core dashboard and applicationmanagement experience.
+NextRole is evolving from a basic application tracker into a more complete job search management platform.
+
+Version 2 focuses on improving the application management experience, introducing authentication, building database integration, and providing useful insights into job search activity.
 
 ## Core Features
 
 ### Dashboard
 
-Provides an overview of the user's job search, including:
+Get an overview of your job search from one central dashboard.
 
-- Total applications
-- Recent applications
-- Applications submitted
-- Application status breakdown
+- View total applications.
 
-### Application Tracking
+- Monitor applications by status.
 
-Users will be able to:
+- See recently updated applications.
 
-- Save job opportunities
-- Add new applications
-- Track application status
-- Store company and position details
-- Add notes
-- Store job URLs
-- View individual application details
+- Track application activity.
+
+- Access important job search information.
+
+### Application Management
+
+Keep your job opportunities organized throughout the application process.
+
+- Create new job applications.
+
+- View individual application details.
+
+- Edit existing applications.
+
+- Delete applications.
+
+- Store company and position information.
+
+- Record job locations and salary details.
+
+- Save job listing URLs.
+
+- Add personal notes.
+
+- Record application dates.
+
+- Track application closing dates.
 
 ### Application Status
 
 Applications can move through different stages:
 
-**_Saved -> Applied -> Interview -> Offer/Rejected_**
+| Status    | Descrition                              |
+| --------- | --------------------------------------- |
+| Saved     | An opportunity worth applying for       |
+| Applied   | Application submitted successfully      |
+| Interview | Interview process in progress           |
+| Offer     | An offer has been received              |
+| Rejected  | Application unsuccessful                |
+| Withdrawn | No longer interested in the opportunity |
+
+### Analytics
+
+- Understand your job search through visual insights.
+
+- View application activity over time.
+
+- Analyze application status distribution.
+
+- Monitor application progress.
+
+- Identify trends in your job search.
+
+### Authentication
+
+- Authentication is integrated using Clerk.
+
+- Sign-in and sign-up pages.
+
+- Protected dashboard experience.
+
+- Authentication-aware application workflows.
+
+### Application Deadlines
+
+- Keep track of important job listing deadlines.
+
+- Store application closing dates.
+
+- Identify opportunities approaching their deadlines.
+
+- Distinguish between application dates and job closing dates.
 
 ### Tech Stack
 
@@ -53,78 +113,56 @@ Applications can move through different stages:
 - Prisma
 - PostgreSQL
 - Neon
+- Recharts
+- Zod
+
+### Architecture
+
+NextRole uses the Next.js App Router architecture.
+
+The application separates its main responsibilities into:
+
+- **App routes:** Pages, layouts, authentication routes, and API endpoints.
+
+- **Components:** Reusable dashboard, analytics, and interface components.
+
+- **Server actions:** Application-related server operations.
+
+- **Library modules:** Shared types, validation, and analytics logic.
+
+- **Prisma:** Database contract and database integration.
+
+- **Clerk:** Authentication.
 
 ### Project Structure
 
 ```
 ├──app/
-|   ├──(auth)/
-|   |   ├──sign-in/
-|   |   |   └──[[...sign-in]]/
-|   |   |      └──page.tsx
-|   |   └──sign-up/
-|   |      └──[[...sign-up]]/
-|   |         └──page.tsx
-|   ├──actions/
-|   |   └──applications.ts
-|   ├──api/
-|   |   └──applications/
-|   |      └──route.ts
-|   ├──dashboard/
-|   |   ├──analytics/
-|   |   |   └──page.tsx
-|   |   ├──applications/
-|   |   |   ├──[id]/
-|   |   |   |   ├──edit/
-|   |   |   |   |   ├──EditApplicationForm.tsx
-|   |   |   |   |   ├──loading.tsx
-|   |   |   |   |   └──page.tsx
-|   |   |   |   └──page.tsx
-|   |   |   ├──new/
-|   |   |   |   └──page.tsx
-|   |   |   └──page.tsx
-|   |   ├──layout.tsx
-|   |   └──page.tsx
-|   ├──favicon.ico
-|   ├──globals.css
-|   ├──layout.tsx
-|   └──page.tsx
+│   ├──(auth)/
+│   │   ├──sign-in/
+│   │   │   └──[[...sign-in]]/
+│   │   └──sign-up/
+│   │       └──[[...sign-up]]/
+│   ├──actions/
+│   ├──api/
+│   │   └──applications/
+│   └──dashboard/
+│       ├──analytics/
+│       └──applications/
+│           ├──new/
+│           └──[id]/
+│               └──edit/
 ├──components/
-|   ├──analytics/
-|   |   ├──AnalyticsSummary.tsx
-|   |   ├──ApplicationOutcomesChart.tsx
-|   |   ├──ApplicationsOverTime.tsx
-|   |   └──ApplicationStatusChart.tsx
-|   ├──dashboard/
-|   |   ├──ApplicationSkeleton.tsx
-|   |   ├──ConfirmationModal.tsx
-|   |   ├──DeleteApplicationButton.tsx
-|   |   ├──Footer.tsx
-|   |   ├──Navbar.tsx
-|   |   ├──RecentApplications.tsx
-|   |   ├──StatsCard.tsx
-|   |   └──StatusChart.tsx
-|   └──home/
-|      ├──Features.tsx
-|      ├──Footer.tsx
-|      ├──Hero.tsx
-|      └──Navbar.tsx
+│   ├──analytics/
+│   ├──dashboard/
+│   └──home/
 ├──lib/
-|   ├──analytics/
-|   |   └──applications.ts
-|   ├──types/
-|   |   └──application.ts
-|   └──validations/
-|      └──application.ts
+│   ├──analytics/
+│   ├──types/
+│   └──validations/
 ├──prisma/
-|   ├──contract.d.ts
-|   ├──contract.json
-|   ├──contract.prisma
-|   └──db.ts
 └──scripts/
-   ├──data/
-   |   └──technologies.json
-   └──generate_readme.js
+    └──data/
 
 ```
 

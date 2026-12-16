@@ -6,5 +6,7 @@
     "@clerk/nextjs": "Clerk",
     "prisma": "Prisma",
     "pg": "PostgreSQL",
-    "@prisma/adapter-neon": "Neon"
+    "@prisma/adapter-neon": "Neon",
+    "recharts": "Recharts",
+    "zod": "Zod"
 }

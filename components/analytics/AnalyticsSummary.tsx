@@ -1,6 +1,3 @@
-import { materialiseMigrationPackage } from "@prisma/orm-postgres/migration-tools/io"
-
-
 interface Props {
     totalApplications: number,
     interviewRate: number,
