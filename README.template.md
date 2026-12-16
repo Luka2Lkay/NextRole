@@ -254,33 +254,33 @@ NextRole is being developed incrementally, with a focus on building a reliable j
 
 - [x] Verify complete persistent database workflows
 
-- [] Application search
+- [ ] Application search
 
-- [] Application filtering
+- [ ] Application filtering
 
-- [] Application sorting
+- [ ] Application sorting
 
-- [] Server-side pagination
+- [ ] Server-side pagination
 
-- [] Complete application deadline tracking
+- [ ] Complete application deadline tracking
 
-- [] Implement pagination
+- [ ] Implement pagination
 
 #### Future Versions
 
-- [] Chrome extension for saving job listings
+- [ ] Chrome extension for saving job listings
 
-- [] Automatic job listing information extraction
+- [ ] Automatic job listing information extraction
 
-- [] Application deadline reminders
+- [ ] Application deadline reminders
 
-- [] Email notifications
+- [ ] Email notifications
 
-- [] Advanced analytics
+- [ ] Advanced analytics
 
-- [] Application data export
+- [ ] Application data export
 
-- [] Job search productivity insights
+- [ ] Job search productivity insights
 
 ### Contributing
 
@@ -303,4 +303,3 @@ For bugs or feature suggestions, open an issue in the GitHub repository.
 ## License
 
 This project is currently a personal development project.
-
