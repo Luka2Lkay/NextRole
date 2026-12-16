@@ -12,6 +12,7 @@
         "timetz",
         "Nowait",
         "autoincrement",
-        "PNET"
+        "PNET",
+        "ilike"
     ]
 }

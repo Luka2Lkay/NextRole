@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'bdced792fe63a98b702ce52f00b10556d3778be8b05c32b3e438f756907a53f2'>;
+  StorageHashBase<'1644c844bc6ab8196e4e2075848e1ef368c783a2fe5a9350231d7efec6229391'>;
 export type ExecutionHash =
   ExecutionHashBase<'92d2f64f962772a68a2b76bc785d5a768b871f16dde542b3e8a29114691d61ea'>;
 export type ProfileHash =
@@ -350,6 +350,7 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 export namespace Models {
   export type public_Application = {
     appliedAt: FieldOutputTypes['public']['Application']['appliedAt'];
+    closingDate: FieldOutputTypes['public']['Application']['closingDate'];
     company: FieldOutputTypes['public']['Application']['company'];
     createdAt: FieldOutputTypes['public']['Application']['createdAt'];
     employmentType: FieldOutputTypes['public']['Application']['employmentType'];
@@ -394,6 +395,13 @@ type ContractBase = Omit<
             readonly applications: {
               columns: {
                 readonly appliedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly closingDate: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: true;
@@ -569,6 +577,14 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
+              readonly closingDate: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
               readonly company: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -636,6 +652,7 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly appliedAt: { readonly column: 'appliedAt' };
+                readonly closingDate: { readonly column: 'closingDate' };
                 readonly company: { readonly column: 'company' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly employmentType: { readonly column: 'employmentType' };

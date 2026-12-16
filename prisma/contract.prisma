@@ -45,6 +45,7 @@ namespace public {
     notes     String?
     createdAt DateTime          @default(now())
     updatedAt DateTime          @onUpdate(now())
+    closingDate DateTime?
 
     @@map("applications")
   }

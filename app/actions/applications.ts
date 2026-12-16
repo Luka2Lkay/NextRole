@@ -66,6 +66,7 @@ export async function createApplication(
       source: data.source,
       notes: data.notes || null,
       updatedAt: new Date(),
+      closingDate: null,
     });
   } catch (error) {
     console.error("Failed to create application:", error);

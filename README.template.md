@@ -98,7 +98,7 @@ Navigate application records efficiently as your job search grows.
 
 Applications can move through different stages:
 
-| Status    | Descrition                              |
+| Status    | Description                             |
 | --------- | --------------------------------------- |
 | Saved     | An opportunity worth applying for       |
 | Applied   | Application submitted successfully      |

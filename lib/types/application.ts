@@ -18,7 +18,7 @@ export type ApplicationSource =
   | "CAREERS24"
   | "PNET";
 
-export type SortType = "createdAt" | "appliedAt" | "company";
+export type SortType = "createdAt" | "appliedAt" | "company" | "closingDate";
 export type SortOrderType = "asc" | "desc";
 
 export type Application = {

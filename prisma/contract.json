@@ -118,6 +118,16 @@
                   }
                 }
               },
+              "closingDate": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
               "company": {
                 "nullable": false,
                 "type": {
@@ -240,6 +250,9 @@
                 "appliedAt": {
                   "column": "appliedAt"
                 },
+                "closingDate": {
+                  "column": "closingDate"
+                },
                 "company": {
                   "column": "company"
                 },
@@ -313,6 +326,14 @@
               ],
               "columns": {
                 "appliedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "closingDate": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
                   "nullable": true,
@@ -481,7 +502,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "bdced792fe63a98b702ce52f00b10556d3778be8b05c32b3e438f756907a53f2"
+    "storageHash": "1644c844bc6ab8196e4e2075848e1ef368c783a2fe5a9350231d7efec6229391"
   },
   "execution": {
     "executionHash": "92d2f64f962772a68a2b76bc785d5a768b871f16dde542b3e8a29114691d61ea",

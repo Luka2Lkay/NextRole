@@ -1,8 +1,16 @@
 import Link from "next/link";
 import { Plus, MapPin, CalendarDays, ArrowUpRight } from "lucide-react";
 import { getAllApplications } from "@/app/actions/applications";
+import { type ApplicationFilters } from "@/lib/types/application";
 
-import ApplicationFilters from "@/components/applications/ApplicationFilters";
+interface Props {
+    searchParams: Promise<{
+        search?: string,
+        status?: string,
+        sortBy?: string,
+        sortOrder?: string
+    }>
+}
 
 const statusStyles: Record<string, string> = {
     SAVED: "bg-stone-100 text-stone-700",
@@ -12,8 +20,17 @@ const statusStyles: Record<string, string> = {
     REJECTED: "bg-red-50 text-red-700",
 };
 
-async function ApplicationsPage() {
-    const applications = await getAllApplications();
+async function ApplicationsPage({ searchParams }: Props) {
+    const params = await searchParams
+
+    const filters: ApplicationFilters = {
+        search: params.search,
+        status: params.status as ApplicationFilters["status"],
+        sortBy: params.sortBy as ApplicationFilters["sortBy"],
+        sortOrder: params.sortOrder as ApplicationFilters["sortOrder"]
+    }
+
+    const applications = await getAllApplications(filters);
 
     return (
         <main className="min-w-0 space-y-6 p-4 sm:space-y-8 sm:p-6 lg:p-8">
@@ -36,8 +53,6 @@ async function ApplicationsPage() {
                     Add Application
                 </Link>
             </div>
-
-            <ApplicationFilters />
 
             <div>
                 <p className="text-sm text-stone-600">
