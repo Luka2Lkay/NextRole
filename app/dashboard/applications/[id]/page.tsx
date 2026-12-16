@@ -167,6 +167,16 @@ async function ApplicationPage({ params }: Props) {
 
                         <div className="min-w-0">
                             <div className="flex items-center gap-2 text-sm text-stone-500">
+                                <CalendarDays size={16} />
+                                Closing date
+                            </div>
+                            <p className="mt-2 font-medium text-green-950">
+                                {application.closingDate ? application.closingDate.toLocaleDateString() : "Not specified"}
+                            </p>
+                        </div>
+
+                        <div className="min-w-0">
+                            <div className="flex items-center gap-2 text-sm text-stone-500">
                                 <ExternalLink size={16} />
                                 Job listing
                             </div>
