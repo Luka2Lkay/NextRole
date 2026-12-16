@@ -18,6 +18,9 @@ export type ApplicationSource =
   | "CAREERS24"
   | "PNET";
 
+export type SortType = "createdAt" | "appliedAt" | "company";
+export type SortOrderType = "asc" | "desc";
+
 export type Application = {
   userId: string;
   id: number;
@@ -33,4 +36,11 @@ export type Application = {
   notes: string | null;
   createdAt: Date;
   updatedAt: Date;
+};
+
+export type ApplicationFilters = {
+  search?: string;
+  status?: ApplicationStatus;
+  sortBy?: SortType;
+  sortOrder?: SortOrderType;
 };

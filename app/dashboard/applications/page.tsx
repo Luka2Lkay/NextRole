@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Plus, MapPin, CalendarDays, ArrowUpRight } from "lucide-react";
 import { getAllApplications } from "@/app/actions/applications";
 
+import ApplicationFilters from "@/components/applications/ApplicationFilters";
+
 const statusStyles: Record<string, string> = {
     SAVED: "bg-stone-100 text-stone-700",
     APPLIED: "bg-blue-50 text-blue-700",
@@ -34,6 +36,8 @@ async function ApplicationsPage() {
                     Add Application
                 </Link>
             </div>
+
+            <ApplicationFilters />
 
             <div>
                 <p className="text-sm text-stone-600">

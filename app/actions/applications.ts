@@ -3,9 +3,11 @@
 import { auth } from "@clerk/nextjs/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { or } from "@prisma/orm-postgres/orm-client";
 
 import { db } from "@/prisma/db";
 import { applicationSchema } from "@/lib/validations/application";
+import { type ApplicationFilters } from "@/lib/types/application";
 
 export type ApplicationFormState = {
   error: string | null;
@@ -179,7 +181,7 @@ export async function updateApplication(
   redirect(`/dashboard/applications/${applicationId}`);
 }
 
-export async function getAllApplications() {
+export async function getAllApplications(filters: ApplicationFilters = {}) {
   const { userId } = await auth();
 
   if (!userId) {
@@ -187,10 +189,33 @@ export async function getAllApplications() {
     redirect(redirectUrl);
   }
 
+  const { search, status, sortBy = "createdAt", sortOrder = "desc" } = filters;
+
   try {
-    const applications = await db.orm.public.Application.where({
+    let query = await db.orm.public.Application.where({
       userId,
-    }).all();
+    });
+
+    if (status) {
+      query = query.where({ status });
+    }
+
+    if (search?.trim()) {
+      const term = search.trim();
+
+      query = query.where((application) =>
+        or(
+          application.company.ilike(`%${term}%`),
+          application.position.ilike(`%${term}%`),
+          application.location.ilike(`%${term}%`),
+        ),
+      );
+    }
+
+    const applications = await query
+      .orderBy((application) => application[sortBy][sortOrder]())
+      .all();
+
     return applications;
   } catch (error) {
     console.error("Failed to fetch applications:", error);
