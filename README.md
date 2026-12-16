@@ -290,11 +290,19 @@ NextRole is being developed incrementally, with a focus on building a reliable j
 
 - [x] Verify complete persistent database workflows
 
+<<<<<<< HEAD
 - [x] Application search
 
 - [x] Application filtering
 
 - [x] Application sorting
+=======
+- [ ] Application search
+
+- [ ] Application filtering
+
+- [ ] Application sorting
+>>>>>>> dc1092c94e5c110014e41040867bdd42c05f10f9
 
 - [ ] Server-side pagination
 
