@@ -4,7 +4,8 @@ import RecentApplications from "@/components/dashboard/RecentApplications";
 import { getAllApplications } from "@/app/actions/applications";
 
 async function DashboardPage() {
-    const applications = await getAllApplications();
+    const { applications } = await getAllApplications();
+
     const total = applications.length;
 
     const applied = applications.filter(
