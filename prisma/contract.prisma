@@ -41,11 +41,12 @@ namespace public {
     jobUrl    String?
     status    ApplicationStatus @default(SAVED)
     appliedAt DateTime?
+    closingDate DateTime?
     source    ApplicationSource @default(OTHER)
     notes     String?
     createdAt DateTime          @default(now())
     updatedAt DateTime          @onUpdate(now())
-    closingDate DateTime?
+
 
     @@map("applications")
   }

@@ -35,6 +35,7 @@ export async function createApplication(
     jobUrl: formData.get("jobUrl") || "",
     status: formData.get("status") || "SAVED",
     appliedAt: formData.get("appliedAt") || "",
+    closingDate: formData.get("closingDate") || "",
     source: formData.get("source") || "OTHER",
     notes: formData.get("notes") || "",
   };

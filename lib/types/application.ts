@@ -32,6 +32,7 @@ export type Application = {
   jobUrl: string | null;
   status: ApplicationStatus;
   appliedAt: Date | null;
+  closingDate: Date | null;
   source: ApplicationSource;
   notes: string | null;
   createdAt: Date;
