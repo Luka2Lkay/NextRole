@@ -3,14 +3,17 @@ import { Plus, MapPin, CalendarDays, ArrowUpRight } from "lucide-react";
 import { getAllApplications } from "@/app/actions/applications";
 import type { ApplicationFiltersType } from "@/lib/types/application";
 import ApplicationFilters from "@/components/applications/ApplicationFilters";
+import Pagination from "@/components/applications/Pagination";
 
 interface Props {
     searchParams: Promise<{
-        search?: string,
-        status?: string,
-        sortBy?: string,
-        sortOrder?: string
-    }>
+        search?: string;
+        status?: string;
+        sortBy?: string;
+        sortOrder?: string;
+        page?: string;
+        pageSize?: string;
+    }>;
 }
 
 const statusStyles: Record<string, string> = {
@@ -28,10 +31,14 @@ async function ApplicationsPage({ searchParams }: Props) {
         search: params.search,
         status: params.status as ApplicationFiltersType["status"],
         sortBy: params.sortBy as ApplicationFiltersType["sortBy"],
-        sortOrder: params.sortOrder as ApplicationFiltersType["sortOrder"]
+        sortOrder: params.sortOrder as ApplicationFiltersType["sortOrder"],
+        page: Number(params.page) || 1,
+        pageSize: Number(params.pageSize) || 10,
     }
 
-    const applications = await getAllApplications(filters);
+    const result = await getAllApplications(filters);
+
+    const { applications, pagination } = result;
 
     return (
         <main className="min-w-0 space-y-6 p-4 sm:space-y-8 sm:p-6 lg:p-8">
@@ -198,6 +205,14 @@ async function ApplicationsPage({ searchParams }: Props) {
                     </Link>
                 </div>
             )}
+
+            <Pagination
+                currentPage={pagination.page}
+                totalPages={pagination.totalPages}
+                total={pagination.total}
+                pageSize={pagination.pageSize}
+                searchParams={params}
+            />
         </main>
     );
 }

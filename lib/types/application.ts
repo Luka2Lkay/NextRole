@@ -43,4 +43,6 @@ export type ApplicationFiltersType = {
   status?: ApplicationStatus;
   sortBy?: SortType;
   sortOrder?: SortOrderType;
+  page?: number;
+  pageSize?: number;
 };

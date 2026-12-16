@@ -192,32 +192,70 @@ export async function getAllApplications(filters: ApplicationFiltersType = {}) {
 
   const { search, status, sortBy = "createdAt", sortOrder = "desc" } = filters;
 
+  const requestedPage = Math.max(1, Math.floor(filters.page ?? 1));
+  const allowedPageSizes = [10, 20, 50];
+  const pageSize =
+    filters.pageSize && allowedPageSizes.includes(filters.pageSize)
+      ? filters.pageSize
+      : 10;
+
   try {
-    let query = await db.orm.public.Application.where({
-      userId,
-    });
+    const buildQuery = () => {
+      let query = db.orm.public.Application.where({
+        userId,
+      });
 
-    if (status) {
-      query = query.where({ status });
-    }
+      if (status) {
+        query = query.where({ status });
+      }
 
-    if (search?.trim()) {
-      const term = search.trim();
+      if (search?.trim()) {
+        const term = search.trim();
 
-      query = query.where((application) =>
-        or(
-          application.company.ilike(`%${term}%`),
-          application.position.ilike(`%${term}%`),
-          application.location.ilike(`%${term}%`),
-        ),
-      );
-    }
+        query = query.where((application) =>
+          or(
+            application.company.ilike(`%${term}%`),
+            application.position.ilike(`%${term}%`),
+            application.location.ilike(`%${term}%`),
+          ),
+        );
+      }
+      return query;
+    };
 
-    const applications = await query
-      .orderBy((application) => application[sortBy][sortOrder]())
+    const { total } = await buildQuery().aggregate((a) => ({
+      total: a.count(),
+    }));
+
+    const totalPages = Math.ceil(total / pageSize);
+
+    const page = Math.min(requestedPage, Math.max(1, totalPages));
+
+    const offset = (page - 1) * pageSize;
+
+    const applications = await buildQuery()
+      .orderBy([
+        (application) =>
+          sortOrder === "asc"
+            ? application[sortBy].asc()
+            : application[sortBy].desc(),
+        (application) => application.id.asc(),
+      ])
+      .limit(pageSize)
+      .offset(offset)
       .all();
 
-    return applications;
+    return {
+      applications,
+      pagination: {
+        page,
+        pageSize,
+        total,
+        totalPages,
+        hasNextPage: page < totalPages,
+        hasPreviousPage: page > 1,
+      },
+    };
   } catch (error) {
     console.error("Failed to fetch applications:", error);
     throw new Error("Something went wrong while fetching applications.");
