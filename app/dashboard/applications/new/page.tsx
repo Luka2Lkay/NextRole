@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ArrowLeft, Plus } from "lucide-react";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { createApplication, type ApplicationFormState } from "@/app/actions/applications";
 
 const initialState: ApplicationFormState = { error: null }
@@ -10,6 +10,7 @@ const initialState: ApplicationFormState = { error: null }
 function NewApplicationPage() {
 
     const [state, formAction, isPending] = useActionState(createApplication, initialState);
+    const [status, setStatus] = useState("SAVED");
 
     return (
         <main className="min-w-0 bg-stone-50 p-4 sm:p-6 lg:p-8">
@@ -149,6 +150,8 @@ function NewApplicationPage() {
                                     <select
                                         id="status"
                                         name="status"
+                                        value={status}
+                                        onChange={(event) => setStatus(event.target.value)}
                                         defaultValue="SAVED"
                                         className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-green-700 focus:ring-2 focus:ring-green-100"
                                     >
@@ -161,17 +164,20 @@ function NewApplicationPage() {
                                     </select>
                                 </div>
 
-                                <div>
-                                    <label htmlFor="appliedAt" className="mb-2 block text-sm font-medium text-green-950">
-                                        Date Applied
-                                    </label>
-                                    <input
-                                        id="appliedAt"
-                                        name="appliedAt"
-                                        type="date"
-                                        className="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-green-700 focus:ring-2 focus:ring-green-100"
-                                    />
-                                </div>
+                                {status !== "SAVED" && (
+                                    <div>
+                                        <label htmlFor="appliedAt" className="mb-2 block text-sm font-medium text-green-950">
+                                            Date Applied
+                                        </label>
+                                        <input
+                                            id="appliedAt"
+                                            name="appliedAt"
+                                            type="date"
+                                            className="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-green-700 focus:ring-2 focus:ring-green-100"
+                                            required
+                                        />
+                                    </div>
+                                )}
 
                                 <div>
                                     <label htmlFor="closingDate" className="mb-2 block text-sm font-medium text-green-950">
