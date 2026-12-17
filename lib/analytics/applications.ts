@@ -1,7 +1,7 @@
 import { getAllApplications } from "@/app/actions/applications";
 
 export async function getMonthlyApplications() {
-  const applications = await getAllApplications();
+  const { applications } = await getAllApplications();
 
   const now = new Date();
 
@@ -29,7 +29,7 @@ export async function getMonthlyApplications() {
 }
 
 export async function getStatusApplications() {
-  const applications = await getAllApplications();
+  const { applications } = await getAllApplications();
 
   const statusCounts = applications.reduce(
     (acc, application) => {
@@ -49,12 +49,12 @@ export async function getStatusApplications() {
 }
 
 export async function getTotalApplications() {
-  const applications = await getAllApplications();
+  const { applications } = await getAllApplications();
   return applications.length;
 }
 
 export async function getInterviewRate() {
-  const applications = await getAllApplications();
+  const { applications } = await getAllApplications();
   const interviewedApplications = applications.filter(
     (app) => app.status === "INTERVIEW",
   );
@@ -68,7 +68,7 @@ export async function getInterviewRate() {
 }
 
 export async function getOfferRate() {
-  const applications = await getAllApplications();
+  const { applications } = await getAllApplications();
   const offeredApplications = applications.filter(
     (app) => app.status === "OFFER",
   );
@@ -82,7 +82,7 @@ export async function getOfferRate() {
 }
 
 export async function getRejectionRate() {
-  const applications = await getAllApplications();
+  const { applications } = await getAllApplications();
   const rejectedApplications = applications.filter(
     (app) => app.status === "REJECTED",
   );
