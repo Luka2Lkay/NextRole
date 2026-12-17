@@ -264,7 +264,7 @@ NextRole is being developed incrementally, with a focus on building a reliable j
 
 - [ ] Complete application deadline tracking
 
-- [ ] Implement pagination
+- [x] Implement pagination
 
 #### Future Versions
 
