@@ -40,6 +40,7 @@ export const applicationSchema = z.object({
     "WITHDRAWN",
   ]),
   appliedAt: dateSchema || z.string().optional(),
+  closingDate: dateSchema || z.string().optional(),
   source: z.enum([
     "LINKEDIN",
     "INDEED",

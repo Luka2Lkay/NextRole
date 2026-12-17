@@ -173,7 +173,19 @@ function NewApplicationPage() {
                                     />
                                 </div>
 
-                                <div className="sm:col-span-2">
+                                <div>
+                                    <label htmlFor="closingDate" className="mb-2 block text-sm font-medium text-green-950">
+                                        Closing Date
+                                    </label>
+                                    <input
+                                        id="closingDate"
+                                        name="closingDate"
+                                        type="date"
+                                        className="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-green-700 focus:ring-2 focus:ring-green-100"
+                                    />
+                                </div>
+
+                                <div>
                                     <label htmlFor="source" className="mb-2 block text-sm font-medium text-green-950">
                                         Application Source
                                     </label>

@@ -8,7 +8,6 @@ import { getMonthlyApplications, getStatusApplications, getTotalApplications, ge
 async function AnalyticsPage() {
     const monthlyApplications = await getMonthlyApplications();
     const statusApplications = await getStatusApplications();
-
     const totalApplications = await getTotalApplications()
     const interviewRate = await getInterviewRate()
     const offerRate = await getOfferRate()
