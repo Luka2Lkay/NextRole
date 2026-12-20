@@ -290,3 +290,36 @@ export async function getApplicationById(applicationId: string) {
     throw new Error("Something went wrong while fetching the application.");
   }
 }
+
+export async function getApplicationDeadlines() {
+  const { userId } = await auth();
+
+  if (!userId) {
+    redirect("/sign-in");
+  }
+
+  const now = new Date();
+
+  try {
+    const applications = await db.orm.public.Application.where({
+      userId,
+    }).all();
+
+    return applications
+      .filter(
+        (application) =>
+          application.closingDate &&
+          application.closingDate >= now &&
+          application.status !== "REJECTED" &&
+          application.status !== "WITHDRAWN",
+      )
+      .sort(
+        (a, b) =>
+          new Date(a.closingDate!).getTime() -
+          new Date(b.closingDate!).getTime(),
+      );
+  } catch (error) {
+    console.error("Failed to fetch application deadlines:", error);
+    throw new Error("Something went wrong while fetching deadlines.");
+  }
+}
