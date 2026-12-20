@@ -64,10 +64,12 @@ export async function createApplication(
       appliedAt: data.appliedAt
         ? new Date(`${data.appliedAt}T00:00:00.000Z`)
         : null,
+      closingDate: data.closingDate
+        ? new Date(`${data.closingDate}T00:00:00.000Z`)
+        : null,
       source: data.source,
       notes: data.notes || null,
       updatedAt: new Date(),
-      closingDate: null,
     });
   } catch (error) {
     console.error("Failed to create application:", error);
@@ -138,6 +140,7 @@ export async function updateApplication(
     jobUrl: formData.get("jobUrl") || "",
     status: formData.get("status") || "SAVED",
     appliedAt: formData.get("appliedAt") || "",
+    closingDate: formData.get("closingDate") || "",
     source: formData.get("source") || "OTHER",
     notes: formData.get("notes") || "",
   };
@@ -164,6 +167,9 @@ export async function updateApplication(
       status: data.status,
       appliedAt: data.appliedAt
         ? new Date(`${data.appliedAt}T00:00:00.000Z`)
+        : null,
+      closingDate: data.closingDate
+        ? new Date(`${data.closingDate}T00:00:00.000Z`)
         : null,
       source: data.source,
       notes: data.notes || null,
@@ -284,9 +290,43 @@ export async function getApplicationById(applicationId: string) {
     if (!application) {
       throw new Error("Application not found.");
     }
+
     return application;
   } catch (error) {
     console.error("Failed to fetch application:", error);
     throw new Error("Something went wrong while fetching the application.");
+  }
+}
+
+export async function getApplicationDeadlines() {
+  const { userId } = await auth();
+
+  if (!userId) {
+    redirect("/sign-in");
+  }
+
+  const now = new Date();
+
+  try {
+    const applications = await db.orm.public.Application.where({
+      userId,
+    }).all();
+
+    return applications
+      .filter(
+        (application) =>
+          application.closingDate &&
+          application.closingDate >= now &&
+          application.status !== "REJECTED" &&
+          application.status !== "WITHDRAWN",
+      )
+      .sort(
+        (a, b) =>
+          new Date(a.closingDate!).getTime() -
+          new Date(b.closingDate!).getTime(),
+      );
+  } catch (error) {
+    console.error("Failed to fetch application deadlines:", error);
+    throw new Error("Something went wrong while fetching deadlines.");
   }
 }

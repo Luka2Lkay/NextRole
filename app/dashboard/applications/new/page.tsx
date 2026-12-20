@@ -152,7 +152,6 @@ function NewApplicationPage() {
                                         name="status"
                                         value={status}
                                         onChange={(event) => setStatus(event.target.value)}
-                                        defaultValue="SAVED"
                                         className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-green-700 focus:ring-2 focus:ring-green-100"
                                     >
                                         <option value="SAVED">Saved</option>

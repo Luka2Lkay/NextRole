@@ -195,6 +195,7 @@ The application separates its main responsibilities into:
 │   └──home/
 ├──lib/
 │   ├──analytics/
+│   ├──applications/
 │   ├──types/
 │   └──validations/
 ├──prisma/
@@ -296,11 +297,11 @@ NextRole is being developed incrementally, with a focus on building a reliable j
 
 - [x] Application sorting
 
-- [ ] Server-side pagination
+- [x] Server-side pagination
 
 - [ ] Complete application deadline tracking
 
-- [ ] Implement pagination
+- [x] Implement pagination
 
 #### Future Versions
 
