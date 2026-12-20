@@ -66,6 +66,7 @@ function EditApplicationForm({ application }: Props) {
                         <Field label="Job URL" name="jobUrl" defaultValue={application.jobUrl || ""} type="url" />
                         <Field label="Date Applied" name="appliedAt" defaultValue={formatDateForInput(application.appliedAt)} type="date" />
 
+
                         <div>
                             <label htmlFor="employmentType" className="mb-2 block text-sm font-medium text-green-950">Employment Type</label>
                             <select id="employmentType" name="employmentType" defaultValue={application.employmentType} className="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm">
@@ -90,7 +91,8 @@ function EditApplicationForm({ application }: Props) {
                             </select>
                         </div>
 
-                        <div className="sm:col-span-2">
+
+                        <div>
                             <label htmlFor="source" className="mb-2 block text-sm font-medium text-green-950">Application Source</label>
                             <select id="source" name="source" defaultValue={application.source} className="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm">
                                 <option value="OTHER">Other</option>
@@ -101,6 +103,10 @@ function EditApplicationForm({ application }: Props) {
                                 <option value="CAREERS24">Careers24</option>
                                 <option value="PNET">PNet</option>
                             </select>
+                        </div>
+
+                        <div>
+                            <Field label="Closing Date" name="closingDate" defaultValue={formatDateForInput(application.closingDate)} type="date" />
                         </div>
 
                         <div className="sm:col-span-2">

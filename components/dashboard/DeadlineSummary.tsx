@@ -39,8 +39,8 @@ export default async function DeadlineSummary() {
       label: "Due today",
       count: dueToday.length,
       icon: CalendarClock,
-      color: "text-green-800 dark:text-green-300",
-      background: "bg-green-100 dark:bg-green-950",
+      color: "text-red-600 dark:text-red-300",
+      background: "bg-red-100 dark:bg-red-950",
     },
     {
       label: "Due soon",
