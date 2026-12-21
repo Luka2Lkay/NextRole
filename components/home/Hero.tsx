@@ -15,15 +15,15 @@ const stats = [
 
 const applications = [
   {
-    company: "Microsoft",
-    role: "Software Engineer",
+    company: "Shoprite",
+    role: "Packer",
     status: "Interview",
     style: "bg-amber-300/15 text-amber-300",
-    initials: "M",
+    initials: "S",
   },
   {
     company: "Takealot",
-    role: "Frontend Developer",
+    role: "Driver",
     status: "Applied",
     style: "bg-lime-300/15 text-lime-300",
     initials: "T",
