@@ -39,9 +39,13 @@ export type Application = {
   updatedAt: Date;
 };
 
+export type ApplicationDeadline =
+  "due-soon" | "due-today" | "upcoming" | "overdue";
+
 export type ApplicationFiltersType = {
   search?: string;
   status?: ApplicationStatus;
+  deadline?: ApplicationDeadline;
   sortBy?: SortType;
   sortOrder?: SortOrderType;
   page?: number;
