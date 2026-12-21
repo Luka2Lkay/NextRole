@@ -11,6 +11,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import DeleteApplicationButton from "@/components/dashboard/DeleteApplicationButton";
+import {
+    getDeadlineStatus,
+    type DeadlineStatus,
+} from "@/lib/applications/deadline";
 
 interface Props {
     params: Promise<{ id: string }>;
@@ -22,6 +26,32 @@ const statusStyles: Record<string, string> = {
     INTERVIEW: "bg-amber-50 text-amber-700",
     OFFER: "bg-green-100 text-green-800",
     REJECTED: "bg-red-50 text-red-700",
+};
+
+const deadlineStatusStyles: Record<
+    DeadlineStatus,
+    { label: string; className: string }
+> = {
+    OVERDUE: {
+        label: "Overdue",
+        className: "bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300",
+    },
+    DUE_TODAY: {
+        label: "Due today",
+        className: "bg-red-100 text-red-600 dark:bg-red-950 dark:text-red-300",
+    },
+    DUE_SOON: {
+        label: "Due soon",
+        className: "bg-green-50 text-green-700 dark:bg-green-950/60 dark:text-green-400",
+    },
+    UPCOMING: {
+        label: "Upcoming",
+        className: "bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-400",
+    },
+    CLOSED: {
+        label: "Closed",
+        className: "bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300",
+    },
 };
 
 async function ApplicationPage({ params }: Props) {
@@ -57,6 +87,8 @@ async function ApplicationPage({ params }: Props) {
         );
     }
 
+    const deadlineStatus = getDeadlineStatus(application.closingDate);
+
     return (
         <main className="min-w-0 space-y-6 p-4 sm:space-y-8 sm:p-6 lg:p-8">
             <Link
@@ -86,7 +118,7 @@ async function ApplicationPage({ params }: Props) {
                         </div>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2 sm:justify-end">
                         <Link
                             href={`/dashboard/applications/${application.id}/edit`}
                             aria-label={`Edit ${application.company} application`}
@@ -105,6 +137,14 @@ async function ApplicationPage({ params }: Props) {
                         >
                             {application.status}
                         </span>
+                        {deadlineStatus && (
+                            <span
+                                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ${deadlineStatusStyles[deadlineStatus].className}`}
+                            >
+                                <CalendarDays size={14} aria-hidden="true" />
+                                {deadlineStatusStyles[deadlineStatus].label}
+                            </span>
+                        )}
                     </div>
                 </div>
 
