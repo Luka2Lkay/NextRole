@@ -181,7 +181,8 @@ The application separates its main responsibilities into:
 │   │       └──[[...sign-up]]/
 │   ├──actions/
 │   ├──api/
-│   │   └──applications/
+│   │   ├──applications/
+│   │   └──sentry-example-api/
 │   └──dashboard/
 │       ├──analytics/
 │       └──applications/
