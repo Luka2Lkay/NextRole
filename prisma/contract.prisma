@@ -19,13 +19,14 @@
   }
 
   enum ApplicationSource {
-    LINKEDIN
-    INDEED
-    COMPANY_WEBSITE
-    REFERRAL
-    CAREERS24
-    PNET
-    OTHER
+  Other
+  LinkedIn
+  Indeed
+  Website
+  Referral
+  Careers24
+  Glassdoor
+  Pnet
   }
 
 namespace public {
@@ -42,7 +43,7 @@ namespace public {
     status    ApplicationStatus @default(SAVED)
     appliedAt DateTime?
     closingDate DateTime?
-    source    ApplicationSource @default(OTHER)
+    source    ApplicationSource @default(Other)
     notes     String?
     createdAt DateTime          @default(now())
     updatedAt DateTime          @onUpdate(now())

@@ -17,32 +17,36 @@
             "codecId": "pg/text@1",
             "members": [
               {
-                "name": "LINKEDIN",
-                "value": "LINKEDIN"
+                "name": "Other",
+                "value": "Other"
               },
               {
-                "name": "INDEED",
-                "value": "INDEED"
+                "name": "LinkedIn",
+                "value": "LinkedIn"
               },
               {
-                "name": "COMPANY_WEBSITE",
-                "value": "COMPANY_WEBSITE"
+                "name": "Indeed",
+                "value": "Indeed"
               },
               {
-                "name": "REFERRAL",
-                "value": "REFERRAL"
+                "name": "Website",
+                "value": "Website"
               },
               {
-                "name": "CAREERS24",
-                "value": "CAREERS24"
+                "name": "Referral",
+                "value": "Referral"
               },
               {
-                "name": "PNET",
-                "value": "PNET"
+                "name": "Careers24",
+                "value": "Careers24"
               },
               {
-                "name": "OTHER",
-                "value": "OTHER"
+                "name": "Glassdoor",
+                "value": "Glassdoor"
+              },
+              {
+                "name": "Pnet",
+                "value": "Pnet"
               }
             ]
           },
@@ -314,8 +318,8 @@
                   "prefix": "applications_employmentType_check"
                 },
                 {
-                  "expression": "\"source\" IN ('LINKEDIN', 'INDEED', 'COMPANY_WEBSITE', 'REFERRAL', 'CAREERS24', 'PNET', 'OTHER')",
-                  "name": "applications_source_check_18ee59e0",
+                  "expression": "\"source\" IN ('Other', 'LinkedIn', 'Indeed', 'Website', 'Referral', 'Careers24', 'Glassdoor', 'Pnet')",
+                  "name": "applications_source_check_fe63e217",
                   "prefix": "applications_source_check"
                 },
                 {
@@ -412,7 +416,7 @@
                   "dataType": "pg/text",
                   "default": {
                     "kind": "literal",
-                    "value": "OTHER"
+                    "value": "Other"
                   },
                   "nullable": false,
                   "valueSet": {
@@ -465,13 +469,14 @@
             "ApplicationSource": {
               "kind": "valueSet",
               "values": [
-                "LINKEDIN",
-                "INDEED",
-                "COMPANY_WEBSITE",
-                "REFERRAL",
-                "CAREERS24",
-                "PNET",
-                "OTHER"
+                "Other",
+                "LinkedIn",
+                "Indeed",
+                "Website",
+                "Referral",
+                "Careers24",
+                "Glassdoor",
+                "Pnet"
               ]
             },
             "ApplicationStatus": {
@@ -502,7 +507,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "1644c844bc6ab8196e4e2075848e1ef368c783a2fe5a9350231d7efec6229391"
+    "storageHash": "9ea463f8e58f68eecdf279f909ee4493cdba17bdd52b9971af0237c229318b9d"
   },
   "execution": {
     "executionHash": "92d2f64f962772a68a2b76bc785d5a768b871f16dde542b3e8a29114691d61ea",

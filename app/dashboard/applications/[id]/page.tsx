@@ -218,6 +218,23 @@ async function ApplicationPage({ params }: Props) {
                         <div className="min-w-0">
                             <div className="flex items-center gap-2 text-sm text-stone-500">
                                 <ExternalLink size={16} />
+                                Source
+                            </div>
+
+                            {application.source ? (
+                                <p className="mt-2 font-medium text-green-950">
+                                    {application.source}
+                                </p>
+                            ) : (
+                                <p className="mt-2 text-sm text-stone-500">
+                                    No source provided
+                                </p>
+                            )}
+                        </div>
+
+                        <div className="min-w-0">
+                            <div className="flex items-center gap-2 text-sm text-stone-500">
+                                <ExternalLink size={16} />
                                 Job listing
                             </div>
 

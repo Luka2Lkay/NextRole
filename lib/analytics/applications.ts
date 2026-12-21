@@ -94,3 +94,23 @@ export async function getRejectionRate() {
     ? Math.round((rawPercentage + Number.EPSILON) * 100) / 100
     : 0;
 }
+
+export async function getApplicationSources() {
+  const { applications } = await getAllApplications();
+
+  const sourceCounts = applications.reduce(
+    (acc, application) => {
+      const source = application.source;
+      if (source) {
+        acc[source] = (acc[source] || 0) + 1;
+      }
+      return acc;
+    },
+    {} as Record<string, number>,
+  );
+
+  return Object.entries(sourceCounts).map(([source, count]) => ({
+    source,
+    applications: count,
+  }));
+}

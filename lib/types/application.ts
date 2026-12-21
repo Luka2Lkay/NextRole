@@ -10,15 +10,17 @@ export type ApplicationStatus =
   "SAVED" | "APPLIED" | "INTERVIEW" | "OFFER" | "REJECTED" | "WITHDRAWN";
 
 export type ApplicationSource =
-  | "OTHER"
-  | "LINKEDIN"
-  | "INDEED"
-  | "COMPANY_WEBSITE"
-  | "REFERRAL"
-  | "CAREERS24"
-  | "PNET";
+  | "Other"
+  | "LinkedIn"
+  | "Indeed"
+  | "Website"
+  | "Referral"
+  | "Careers24"
+  | "Glassdoor"
+  | "Pnet";
 
 export type SortType = "createdAt" | "appliedAt" | "company" | "closingDate";
+
 export type SortOrderType = "asc" | "desc";
 
 export type Application = {
