@@ -17,7 +17,7 @@ export function getDeadlineStatus(
     deadline.getDate(),
   );
 
-  const diffInDays = Math.ceil(
+  const diffInDays = Math.floor(
     (deadlineDay.getTime() - today.getTime()) / (1000 * 60 * 60 * 24),
   );
 

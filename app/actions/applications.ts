@@ -305,18 +305,15 @@ export async function getApplicationDeadlines() {
     redirect("/sign-in");
   }
 
-  const now = new Date();
-
   try {
     const applications = await db.orm.public.Application.where({
       userId,
     }).all();
 
-    return applications
+    const filteredApplications = applications
       .filter(
         (application) =>
           application.closingDate &&
-          application.closingDate >= now &&
           application.status !== "REJECTED" &&
           application.status !== "WITHDRAWN",
       )
@@ -325,6 +322,8 @@ export async function getApplicationDeadlines() {
           new Date(a.closingDate!).getTime() -
           new Date(b.closingDate!).getTime(),
       );
+
+    return filteredApplications;
   } catch (error) {
     console.error("Failed to fetch application deadlines:", error);
     throw new Error("Something went wrong while fetching deadlines.");
