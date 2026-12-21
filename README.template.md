@@ -262,7 +262,7 @@ NextRole is being developed incrementally, with a focus on building a reliable j
 
 - [x] Server-side pagination
 
-- [ ] Complete application deadline tracking
+- [x] Complete application deadline tracking
 
 - [x] Implement pagination
 
