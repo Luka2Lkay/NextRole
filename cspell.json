@@ -13,6 +13,9 @@
         "Nowait",
         "autoincrement",
         "PNET",
-        "ilike"
+        "ilike",
+        "lukhanyo",
+        "matshebelele",
+        "nextrole"
     ]
 }

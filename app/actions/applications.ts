@@ -197,7 +197,13 @@ export async function getAllApplications(filters: ApplicationFiltersType = {}) {
     redirect(redirectUrl);
   }
 
-  const { search, status, sortBy = "createdAt", sortOrder = "desc" } = filters;
+  const {
+    search,
+    status,
+    deadline,
+    sortBy = "createdAt",
+    sortOrder = "desc",
+  } = filters;
 
   const requestedPage = Math.max(1, Math.floor(filters.page ?? 1));
   const allowedPageSizes = [10, 20, 50];
@@ -205,6 +211,20 @@ export async function getAllApplications(filters: ApplicationFiltersType = {}) {
     filters.pageSize && allowedPageSizes.includes(filters.pageSize)
       ? filters.pageSize
       : 10;
+
+  const now = new Date();
+
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const tomorrowStart = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + 1,
+  );
+  const fourthDayStart = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + 4,
+  );
 
   try {
     const buildQuery = () => {
@@ -214,6 +234,41 @@ export async function getAllApplications(filters: ApplicationFiltersType = {}) {
 
       if (status) {
         query = query.where({ status });
+      }
+
+      if (deadline) {
+        query = query
+          .where((application) => application.status.neq("REJECTED"))
+          .where((application) => application.status.neq("WITHDRAWN"));
+
+        switch (deadline) {
+          case "overdue":
+            query = query.where((application) =>
+              application.closingDate.lt(todayStart),
+            );
+            break;
+          case "due-today":
+            query = query
+              .where((application) => application.closingDate.gte(todayStart))
+              .where((application) =>
+                application.closingDate.lt(tomorrowStart),
+              );
+            break;
+          case "due-soon":
+            query = query
+              .where((application) =>
+                application.closingDate.gte(tomorrowStart),
+              )
+              .where((application) =>
+                application.closingDate.lt(fourthDayStart),
+              );
+            break;
+          case "upcoming":
+            query = query.where((application) =>
+              application.closingDate.gte(fourthDayStart),
+            );
+            break;
+        }
       }
 
       if (search?.trim()) {

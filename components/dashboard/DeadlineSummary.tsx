@@ -74,7 +74,14 @@ export default async function DeadlineSummary() {
           return (
             <Link
               key={summary.label}
-              href="/dashboard/applications"
+              href={
+                summary.label === "Due soon"
+                  ? "/dashboard/applications?deadline=due-soon"
+                  : summary.label === "Overdue" ? "/dashboard/applications?deadline=overdue"
+                    : summary.label === "Upcoming" ? "/dashboard/applications?deadline=upcoming"
+                      : summary.label === "Due today" ? "/dashboard/applications?deadline=due-today"
+                        : "/dashboard/applications"
+              }
               className="rounded-xl border border-stone-200 bg-white p-4 transition-colors hover:bg-stone-50 dark:border-stone-800 dark:bg-stone-950 dark:hover:bg-stone-900"
             >
               <div className="flex items-center justify-between">

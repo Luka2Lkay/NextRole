@@ -9,6 +9,7 @@ interface Props {
     searchParams: Promise<{
         search?: string;
         status?: string;
+        deadline?: string;
         sortBy?: string;
         sortOrder?: string;
         page?: string;
@@ -30,6 +31,7 @@ async function ApplicationsPage({ searchParams }: Props) {
     const filters: ApplicationFiltersType = {
         search: params.search,
         status: params.status as ApplicationFiltersType["status"],
+        deadline: params.deadline as ApplicationFiltersType["deadline"],
         sortBy: params.sortBy as ApplicationFiltersType["sortBy"],
         sortOrder: params.sortOrder as ApplicationFiltersType["sortOrder"],
         page: Number(params.page) || 1,
@@ -191,17 +193,23 @@ async function ApplicationsPage({ searchParams }: Props) {
             {applications.length === 0 && (
                 <div className="rounded-xl border border-dashed border-stone-300 bg-white px-4 py-12 text-center">
                     <h2 className="font-semibold text-green-950">
-                        No applications yet
+                        {params.deadline === "due-soon"
+                            ? "No applications due soon"
+                            : "No applications yet"}
                     </h2>
                     <p className="mt-2 text-sm text-stone-600">
-                        Start tracking your job search by adding your first application.
+                        {params.deadline === "due-soon"
+                            ? "There are no applications with deadlines in the next three days."
+                            : "Start tracking your job search by adding your first application."}
                     </p>
                     <Link
                         href="/dashboard/applications/new"
                         className="mt-5 inline-flex items-center gap-2 rounded-lg bg-green-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-green-900"
                     >
                         <Plus size={16} />
-                        Add your first application
+                        {params.deadline === "due-soon"
+                            ? "Add an application"
+                            : "Add your first application"}
                     </Link>
                 </div>
             )}
