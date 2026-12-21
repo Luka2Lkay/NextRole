@@ -36,7 +36,7 @@ export async function createApplication(
     status: formData.get("status") || "SAVED",
     appliedAt: formData.get("appliedAt") || "",
     closingDate: formData.get("closingDate") || "",
-    source: formData.get("source") || "OTHER",
+    source: formData.get("source") || "Other",
     notes: formData.get("notes") || "",
   };
 
@@ -141,9 +141,11 @@ export async function updateApplication(
     status: formData.get("status") || "SAVED",
     appliedAt: formData.get("appliedAt") || "",
     closingDate: formData.get("closingDate") || "",
-    source: formData.get("source") || "OTHER",
+    source: formData.get("source") || "Other",
     notes: formData.get("notes") || "",
   };
+
+  console.log("data: ", rawData);
 
   const validation = applicationSchema.safeParse(rawData);
 

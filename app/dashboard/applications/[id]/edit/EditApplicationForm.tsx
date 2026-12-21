@@ -95,13 +95,13 @@ function EditApplicationForm({ application }: Props) {
                         <div>
                             <label htmlFor="source" className="mb-2 block text-sm font-medium text-green-950">Application Source</label>
                             <select id="source" name="source" defaultValue={application.source} className="w-full rounded-lg border border-stone-300 px-4 py-3 text-sm">
-                                <option value="OTHER">Other</option>
-                                <option value="LINKEDIN">LinkedIn</option>
-                                <option value="INDEED">Indeed</option>
-                                <option value="COMPANY_WEBSITE">Company Website</option>
-                                <option value="REFERRAL">Referral</option>
-                                <option value="CAREERS24">Careers24</option>
-                                <option value="PNET">PNet</option>
+                                <option value="Other">Other</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="Indeed">Indeed</option>
+                                <option value="Website">Company Website</option>
+                                <option value="Referral">Referral</option>
+                                <option value="Careers24">Careers24</option>
+                                <option value="Pnet">PNet</option>
                             </select>
                         </div>
 

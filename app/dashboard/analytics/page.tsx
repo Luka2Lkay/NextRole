@@ -1,9 +1,9 @@
 import ApplicationsOverTimeChart from "@/components/analytics/ApplicationsOverTime";
 import ApplicationStatusChart from "@/components/analytics/ApplicationStatusChart";
-import ApplicationOutcomesChart from "@/components/analytics/ApplicationOutcomesChart";
 import AnalyticsSummary from "@/components/analytics/AnalyticsSummary";
+import ApplicationSourcesChart from "@/components/analytics/ApplicationSourcesChart";
 
-import { getMonthlyApplications, getStatusApplications, getTotalApplications, getInterviewRate, getOfferRate, getRejectionRate } from "@/lib/analytics/applications";
+import { getMonthlyApplications, getStatusApplications, getTotalApplications, getApplicationSources, getInterviewRate, getOfferRate, getRejectionRate } from "@/lib/analytics/applications";
 
 async function AnalyticsPage() {
     const monthlyApplications = await getMonthlyApplications();
@@ -12,6 +12,9 @@ async function AnalyticsPage() {
     const interviewRate = await getInterviewRate()
     const offerRate = await getOfferRate()
     const rejectionRate = await getRejectionRate()
+    const sources = await getApplicationSources()
+
+    console.log("sources: ", sources)
 
     return (
         <main className="min-w-0 space-y-6 bg-stone-100 p-4 sm:space-y-8 sm:p-6 lg:p-8">
@@ -30,7 +33,7 @@ async function AnalyticsPage() {
                     <AnalyticsSummary totalApplications={totalApplications} interviewRate={interviewRate} offerRate={offerRate} rejectionRate={rejectionRate} />
                     <ApplicationsOverTimeChart data={monthlyApplications} />
                     <ApplicationStatusChart data={statusApplications} />
-                    <ApplicationOutcomesChart data={statusApplications} />
+                    <ApplicationSourcesChart data={sources} />
                 </div>
             </section>
         </main>

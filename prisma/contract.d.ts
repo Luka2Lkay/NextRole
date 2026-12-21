@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'1644c844bc6ab8196e4e2075848e1ef368c783a2fe5a9350231d7efec6229391'>;
+  StorageHashBase<'9ea463f8e58f68eecdf279f909ee4493cdba17bdd52b9971af0237c229318b9d'>;
 export type ExecutionHash =
   ExecutionHashBase<'92d2f64f962772a68a2b76bc785d5a768b871f16dde542b3e8a29114691d61ea'>;
 export type ProfileHash =
@@ -282,9 +282,23 @@ type FieldTypeOverrides = {
         };
         readonly source: {
           readonly output:
-            'LINKEDIN' | 'INDEED' | 'COMPANY_WEBSITE' | 'REFERRAL' | 'CAREERS24' | 'PNET' | 'OTHER';
+            | 'Other'
+            | 'LinkedIn'
+            | 'Indeed'
+            | 'Website'
+            | 'Referral'
+            | 'Careers24'
+            | 'Glassdoor'
+            | 'Pnet';
           readonly input:
-            'LINKEDIN' | 'INDEED' | 'COMPANY_WEBSITE' | 'REFERRAL' | 'CAREERS24' | 'PNET' | 'OTHER';
+            | 'Other'
+            | 'LinkedIn'
+            | 'Indeed'
+            | 'Website'
+            | 'Referral'
+            | 'Careers24'
+            | 'Glassdoor'
+            | 'Pnet';
         };
         readonly status: {
           readonly output: 'SAVED' | 'APPLIED' | 'INTERVIEW' | 'OFFER' | 'REJECTED' | 'WITHDRAWN';
@@ -321,9 +335,23 @@ type ColumnTypeOverrides = {
       };
       readonly source: {
         readonly output:
-          'LINKEDIN' | 'INDEED' | 'COMPANY_WEBSITE' | 'REFERRAL' | 'CAREERS24' | 'PNET' | 'OTHER';
+          | 'Other'
+          | 'LinkedIn'
+          | 'Indeed'
+          | 'Website'
+          | 'Referral'
+          | 'Careers24'
+          | 'Glassdoor'
+          | 'Pnet';
         readonly input:
-          'LINKEDIN' | 'INDEED' | 'COMPANY_WEBSITE' | 'REFERRAL' | 'CAREERS24' | 'PNET' | 'OTHER';
+          | 'Other'
+          | 'LinkedIn'
+          | 'Indeed'
+          | 'Website'
+          | 'Referral'
+          | 'Careers24'
+          | 'Glassdoor'
+          | 'Pnet';
       };
       readonly status: {
         readonly output: 'SAVED' | 'APPLIED' | 'INTERVIEW' | 'OFFER' | 'REJECTED' | 'WITHDRAWN';
@@ -478,7 +506,7 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly default: {
                     readonly kind: 'literal';
-                    readonly value: DefaultLiteralValue<'pg/text@1', 'OTHER'>;
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'Other'>;
                   };
                   readonly many: false;
                 };
@@ -516,13 +544,14 @@ type ContractBase = Omit<
             readonly ApplicationSource: {
               readonly kind: 'valueSet';
               readonly values: readonly [
-                'LINKEDIN',
-                'INDEED',
-                'COMPANY_WEBSITE',
-                'REFERRAL',
-                'CAREERS24',
-                'PNET',
-                'OTHER',
+                'Other',
+                'LinkedIn',
+                'Indeed',
+                'Website',
+                'Referral',
+                'Careers24',
+                'Glassdoor',
+                'Pnet',
               ];
             };
             readonly ApplicationStatus: {
@@ -674,13 +703,14 @@ type ContractBase = Omit<
           readonly ApplicationSource: {
             readonly codecId: 'pg/text@1';
             readonly members: readonly [
-              { readonly name: 'LINKEDIN'; readonly value: 'LINKEDIN' },
-              { readonly name: 'INDEED'; readonly value: 'INDEED' },
-              { readonly name: 'COMPANY_WEBSITE'; readonly value: 'COMPANY_WEBSITE' },
-              { readonly name: 'REFERRAL'; readonly value: 'REFERRAL' },
-              { readonly name: 'CAREERS24'; readonly value: 'CAREERS24' },
-              { readonly name: 'PNET'; readonly value: 'PNET' },
-              { readonly name: 'OTHER'; readonly value: 'OTHER' },
+              { readonly name: 'Other'; readonly value: 'Other' },
+              { readonly name: 'LinkedIn'; readonly value: 'LinkedIn' },
+              { readonly name: 'Indeed'; readonly value: 'Indeed' },
+              { readonly name: 'Website'; readonly value: 'Website' },
+              { readonly name: 'Referral'; readonly value: 'Referral' },
+              { readonly name: 'Careers24'; readonly value: 'Careers24' },
+              { readonly name: 'Glassdoor'; readonly value: 'Glassdoor' },
+              { readonly name: 'Pnet'; readonly value: 'Pnet' },
             ];
           };
           readonly ApplicationStatus: {
@@ -708,13 +738,14 @@ type ContractBase = Omit<
         };
         readonly enumMemberTypes?: {
           readonly ApplicationSource: readonly [
-            { readonly name: 'LINKEDIN'; readonly value: 'LINKEDIN' },
-            { readonly name: 'INDEED'; readonly value: 'INDEED' },
-            { readonly name: 'COMPANY_WEBSITE'; readonly value: 'COMPANY_WEBSITE' },
-            { readonly name: 'REFERRAL'; readonly value: 'REFERRAL' },
-            { readonly name: 'CAREERS24'; readonly value: 'CAREERS24' },
-            { readonly name: 'PNET'; readonly value: 'PNET' },
-            { readonly name: 'OTHER'; readonly value: 'OTHER' },
+            { readonly name: 'Other'; readonly value: 'Other' },
+            { readonly name: 'LinkedIn'; readonly value: 'LinkedIn' },
+            { readonly name: 'Indeed'; readonly value: 'Indeed' },
+            { readonly name: 'Website'; readonly value: 'Website' },
+            { readonly name: 'Referral'; readonly value: 'Referral' },
+            { readonly name: 'Careers24'; readonly value: 'Careers24' },
+            { readonly name: 'Glassdoor'; readonly value: 'Glassdoor' },
+            { readonly name: 'Pnet'; readonly value: 'Pnet' },
           ];
           readonly ApplicationStatus: readonly [
             { readonly name: 'SAVED'; readonly value: 'SAVED' },
