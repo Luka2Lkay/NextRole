@@ -101,6 +101,7 @@ function EditApplicationForm({ application }: Props) {
                                 <option value="Website">Company Website</option>
                                 <option value="Referral">Referral</option>
                                 <option value="Careers24">Careers24</option>
+                                <option value="Glassdoor">Glassdoor</option>
                                 <option value="Pnet">PNet</option>
                             </select>
                         </div>
