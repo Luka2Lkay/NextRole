@@ -197,16 +197,17 @@ function NewApplicationPage() {
                                     <select
                                         id="source"
                                         name="source"
-                                        defaultValue="OTHER"
+                                        defaultValue="Other"
                                         className="w-full rounded-lg border border-stone-300 bg-white px-4 py-3 text-sm text-stone-900 outline-none transition focus:border-green-700 focus:ring-2 focus:ring-green-100"
                                     >
-                                        <option value="OTHER">Other</option>
-                                        <option value="LINKEDIN">LinkedIn</option>
-                                        <option value="INDEED">Indeed</option>
-                                        <option value="COMPANY_WEBSITE">Company Website</option>
-                                        <option value="REFERRAL">Referral</option>
-                                        <option value="CAREERS24">Careers24</option>
-                                        <option value="PNET">PNet</option>
+                                        <option value="Other">Other</option>
+                                        <option value="LinkedIn">LinkedIn</option>
+                                        <option value="Indeed">Indeed</option>
+                                        <option value="Website">Company Website</option>
+                                        <option value="Referral">Referral</option>
+                                        <option value="Careers24">Careers24</option>
+                                        <option value="Glassdoor">Glassdoor</option>
+                                        <option value="Pnet">PNet</option>
                                     </select>
                                 </div>
                             </div>
